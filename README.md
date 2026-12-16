@@ -5,7 +5,7 @@ compiled to WebAssembly, styled with hand-written CSS, and deployed to **GitHub 
 GitHub Actions.
 
 Repository: <https://github.com/ecedreamer/ecedreamer.github.io>
-Live URL: <https://ecedreamer.github.io/>
+Live URL: <https://dipakniroula.com.np/> (also <https://ecedreamer.github.io/>, which redirects once the custom domain is active)
 
 ## Pages
 
@@ -119,6 +119,7 @@ index.html                     Custom HTML template (meta tags, Open Graph, favi
 writings/                      Markdown posts (one .md file per post)
 assets/styles.css              All styles + @font-face rules
 assets/profile.jpg             Portrait photo (hashed by the Dioxus asset pipeline)
+public/CNAME                   Custom domain (dipakniroula.com.np), copied to the build output
 public/favicon.svg             Monogram favicon
 public/fonts/                  Self-hosted woff2 font files (referenced relatively from the CSS)
 public/robots.txt, sitemap.xml Crawler and sitemap files
@@ -154,11 +155,18 @@ only the favicon href in `index.html` and the canonical/sitemap URLs need the sa
 
 ## Custom domain (`dipakniroula.com.np`)
 
-1. Create `public/CNAME` containing exactly `dipakniroula.com.np`.
-2. At your DNS provider, point the apex domain to GitHub Pages with `A` records for
-   `185.199.108.153`, `185.199.109.153`, `185.199.110.153`, `185.199.111.153`, and add a `CNAME`
-   record for `www` pointing to `ecedreamer.github.io`.
-3. On GitHub, go to **Settings → Pages → Custom domain**, enter `dipakniroula.com.np`, save, and
-   enable **Enforce HTTPS** once the certificate is issued.
-4. Update the `canonical` and `og:url` URLs in `index.html` plus the URLs in
-   `public/robots.txt` and `public/sitemap.xml` to `https://dipakniroula.com.np/`.
+The repo is configured for the custom domain: `public/CNAME` contains `dipakniroula.com.np` (so it
+is copied into the deployed artifact), and `canonical`, `og:url`, `public/robots.txt`, and
+`public/sitemap.xml` point at `https://dipakniroula.com.np/`.
+
+DNS records to create at the DNS provider for the domain:
+
+| Type | Name | Value |
+| --- | --- | --- |
+| A | `@` | `185.199.108.153`, `185.199.109.153`, `185.199.110.153`, `185.199.111.153` |
+| AAAA (optional) | `@` | `2606:50c0:8000::153`, `2606:50c0:8001::153`, `2606:50c0:8002::153`, `2606:50c0:8003::153` |
+| CNAME | `www` | `ecedreamer.github.io` |
+
+Then on GitHub: **Settings → Pages → Custom domain**, enter `dipakniroula.com.np`, save, and once
+the DNS check passes and the certificate is issued, enable **Enforce HTTPS**. After that,
+`https://ecedreamer.github.io/` redirects to `https://dipakniroula.com.np/`.

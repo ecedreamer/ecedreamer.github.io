@@ -21,17 +21,23 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v4
 
-      - name: Set up Node
-        uses: actions/setup-node@v4
+      - name: Set up Rust
+        uses: dtolnay/rust-toolchain@stable
         with:
-          node-version: 24
-          cache: npm
+          targets: wasm32-unknown-unknown
 
-      - name: Install dependencies
-        run: npm ci
+      - name: Cache Rust build
+        uses: Swatinem/rust-cache@v2
+        with:
+          cache-on-failure: true
 
-      - name: Build
-        run: npm run build
+      - name: Install Dioxus CLI
+        run: |
+          curl -sSL https://dioxus.dev/install.sh | bash
+          echo "$HOME/.dx/bin" >> "$GITHUB_PATH"
+
+      - name: Build web app
+        run: dx build --release --platform web
 
       - name: Configure Pages
         uses: actions/configure-pages@v5
@@ -39,7 +45,7 @@ jobs:
       - name: Upload artifact
         uses: actions/upload-pages-artifact@v3
         with:
-          path: dist
+          path: target/dx/dipak-niroula-portfolio/release/web/public
 
   deploy:
     needs: build

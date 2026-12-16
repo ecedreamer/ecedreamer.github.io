@@ -1,0 +1,15 @@
+[package]
+name = "dipak-niroula-portfolio"
+version = "1.0.0"
+edition = "2021"
+description = "Personal portfolio of Dipak Niroula — software engineer."
+publish = false
+
+[dependencies]
+dioxus = { version = "0.7", features = ["web"] }
+
+[profile.release]
+opt-level = "z"
+lto = true
+codegen-units = 1
+panic = "abort"

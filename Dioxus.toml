@@ -1,0 +1,10 @@
+[application]
+name = "dipak-niroula-portfolio"
+default_platform = "web"
+asset_dir = "public"
+
+[web.app]
+title = "Dipak Niroula — Software Engineer & Architect"
+
+[web.watcher]
+watch_path = ["src", "assets", "public"]

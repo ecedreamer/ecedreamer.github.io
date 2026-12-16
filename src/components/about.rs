@@ -35,6 +35,7 @@ pub fn About() -> Element {
                             width: "640",
                             height: "640",
                             loading: "lazy",
+                            decoding: "async",
                         }
                         figcaption { "{profile::LOCATION}" }
                     }

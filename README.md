@@ -59,8 +59,12 @@ every build, renders each file with `pulldown-cmark`, and compiles the posts int
 
 - Editorial style: warm paper background, near-black ink, one rust accent, serif display type
   (Newsreader), sans body (Inter), and monospace metadata (JetBrains Mono).
+- Sticky masthead header with a monogram lockup; on small screens the navigation collapses into
+  an accessible slide-down menu (44px touch targets, closes on navigation, Escape, or backdrop click).
 - Fonts are self-hosted in `public/fonts/`, so the site makes no third-party requests.
 - No CSS framework, no animation library — a small Dioxus app with typed Rust data files.
+- Social sharing metadata (Open Graph / Twitter cards) with `public/og-image.png`, plus Person
+  JSON-LD in `index.html`.
 
 ## Requirements
 

@@ -10,14 +10,17 @@ use crate::Route;
 /// to the section once it has rendered. The real `href` still points at the
 /// anchored URL, so opening it in a new tab works too.
 #[component]
-pub fn SectionLink(section: &'static str, label: &'static str) -> Element {
+pub fn SectionLink(section: &'static str, label: &'static str, index: &'static str) -> Element {
     let route = use_route::<Route>();
     let navigator = navigator();
     let on_home = matches!(route, Route::Home {});
 
     if on_home {
         rsx! {
-            a { href: "#{section}", "{label}" }
+            a { href: "#{section}",
+                span { class: "nav-index", "aria-hidden": "true", "{index}" }
+                span { class: "nav-label", "{label}" }
+            }
         }
     } else {
         let href = section_href(section);
@@ -29,7 +32,8 @@ pub fn SectionLink(section: &'static str, label: &'static str) -> Element {
                     set_pending_section(section);
                     navigator.push(Route::Home {});
                 },
-                "{label}"
+                span { class: "nav-index", "aria-hidden": "true", "{index}" }
+                span { class: "nav-label", "{label}" }
             }
         }
     }

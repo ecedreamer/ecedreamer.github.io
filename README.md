@@ -4,8 +4,8 @@ A static personal portfolio built with **Dioxus 0.7** (the latest stable release
 compiled to WebAssembly, styled with hand-written CSS, and deployed to **GitHub Pages** via
 GitHub Actions.
 
-Repository: <https://github.com/ecedreamer/dipakniroulagh>
-Live URL: <https://ecedreamer.github.io/dipakniroulagh/>
+Repository: <https://github.com/ecedreamer/ecedreamer.github.io>
+Live URL: <https://ecedreamer.github.io/>
 
 ## Pages
 
@@ -81,17 +81,18 @@ every build, renders each file with `pulldown-cmark`, and compiles the posts int
 ## Local development
 
 ```bash
-dx serve                                  # dev server at http://localhost:8080/dipakniroulagh/
+dx serve                      # dev server at http://localhost:8080/ (SPA fallback enabled)
 dx build --release --platform web
 ```
 
-The site is configured for the project-page base path `/dipakniroulagh/`
-(`[web.app] base_path` in `Dioxus.toml`), so the release build in
-`target/dx/dipak-niroula-portfolio/release/web/public/` expects to be served under
-`https://<host>/dipakniroulagh/`. The GitHub Actions workflow handles that automatically. To
-preview the release output locally with the same prefix and 404 fallback GitHub Pages uses, serve
-the folder under `/dipakniroulagh/` with `404.html` as the not-found page (or push to a branch and
-let the workflow deploy it).
+The web build is written to `target/dx/dipak-niroula-portfolio/release/web/public/`. To preview
+that production output with the same 404 fallback GitHub Pages uses:
+
+```bash
+OUT=target/dx/dipak-niroula-portfolio/release/web/public
+cp "$OUT/index.html" "$OUT/404.html"
+python3 -m http.server 8080 -d "$OUT"
+```
 
 ## Editing content
 
@@ -112,7 +113,7 @@ lives in the components under `src/components/`.
 ```
 .github/workflows/deploy.yml   GitHub Pages deployment workflow
 Cargo.toml / Cargo.lock        Rust package and locked dependency versions
-Dioxus.toml                    Dioxus CLI configuration (includes base_path = "dipakniroulagh")
+Dioxus.toml                    Dioxus CLI configuration
 build.rs                       Scans writings/, parses front matter, renders Markdown
 index.html                     Custom HTML template (meta tags, Open Graph, favicon)
 writings/                      Markdown posts (one .md file per post)
@@ -129,8 +130,8 @@ src/data/                      Typed content modules
 
 ## Deploying to GitHub Pages
 
-The repository is <https://github.com/ecedreamer/dipakniroulagh> and the site is served as a
-project page at <https://ecedreamer.github.io/dipakniroulagh/>.
+The repository is <https://github.com/ecedreamer/ecedreamer.github.io> — a GitHub Pages *user
+site* — so the site is served from the domain root at <https://ecedreamer.github.io/>.
 
 `.github/workflows/deploy.yml` installs Rust + the Dioxus CLI, builds the site in release mode,
 copies `index.html` to `404.html` for client-side routing, and publishes the static output with
@@ -142,22 +143,14 @@ One-time setup on GitHub (after the first push):
 2. If the **Deploy to GitHub Pages** workflow ran before Pages was enabled, open the **Actions**
    tab and re-run it (the first Rust + Dioxus build takes a few minutes; later runs use the cargo
    cache).
-3. The site is live at <https://ecedreamer.github.io/dipakniroulagh/>.
+3. The site is live at <https://ecedreamer.github.io/>.
 
-### Moving to the domain root or a custom domain later
+### Serving under a sub-path later
 
-The repo is currently configured for `/dipakniroulagh/`:
-
-- `Dioxus.toml` has `base_path = "dipakniroulagh"` (assets and router links are prefixed
-  automatically).
-- `index.html` uses `/dipakniroulagh/favicon.svg` and `https://ecedreamer.github.io/dipakniroulagh/`
-  for `canonical` / `og:url`.
-- `public/robots.txt` and `public/sitemap.xml` point at the same URLs.
-
-If you rename the repo to `ecedreamer.github.io` (so the site lives at the domain root) or serve
-it from a custom domain at the root, remove `base_path` from `Dioxus.toml`, change the favicon
-href to `/favicon.svg`, and update the canonical / sitemap URLs accordingly. The CSS font URLs
-(`../fonts/...`) and the router/section links work at any base path.
+If the repo is ever moved to a project repo (for example `portfolio`, served at
+`https://ecedreamer.github.io/portfolio/`), add `base_path = "portfolio"` under `[web.app]` in
+`Dioxus.toml`. Assets, router links, section links and the CSS font URLs adapt automatically;
+only the favicon href in `index.html` and the canonical/sitemap URLs need the same prefix.
 
 ## Custom domain (`dipakniroula.com.np`)
 
@@ -167,6 +160,5 @@ href to `/favicon.svg`, and update the canonical / sitemap URLs accordingly. The
    record for `www` pointing to `ecedreamer.github.io`.
 3. On GitHub, go to **Settings → Pages → Custom domain**, enter `dipakniroula.com.np`, save, and
    enable **Enforce HTTPS** once the certificate is issued.
-4. Remove `base_path` from `Dioxus.toml`, change the favicon href in `index.html` to
-   `/favicon.svg`, and update the `canonical` and `og:url` URLs in `index.html` plus the URLs in
+4. Update the `canonical` and `og:url` URLs in `index.html` plus the URLs in
    `public/robots.txt` and `public/sitemap.xml` to `https://dipakniroula.com.np/`.

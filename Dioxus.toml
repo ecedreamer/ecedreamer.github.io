@@ -5,6 +5,10 @@ asset_dir = "public"
 
 [web.app]
 title = "Dipak Niroula — Software Engineer & Architect"
+# The site is served from https://ecedreamer.github.io/dipakniroulagh/
+# Remove this line if the repo is renamed to ecedreamer.github.io (or a custom domain is used at the root).
+base_path = "dipakniroulagh"
 
 [web.watcher]
-watch_path = ["src", "assets", "public"]
+watch_path = ["src", "assets", "public", "writings"]
+index_on_404 = true

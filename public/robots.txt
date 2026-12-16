@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://ecedreamer.github.io/sitemap.xml
+Sitemap: https://ecedreamer.github.io/dipakniroulagh/sitemap.xml

@@ -4,15 +4,63 @@ A static personal portfolio built with **Dioxus 0.7** (the latest stable release
 compiled to WebAssembly, styled with hand-written CSS, and deployed to **GitHub Pages** via
 GitHub Actions.
 
-Live URL (after first deploy): <https://ecedreamer.github.io/>
+Repository: <https://github.com/ecedreamer/dipakniroulagh>
+Live URL: <https://ecedreamer.github.io/dipakniroulagh/>
+
+## Pages
+
+| Route | What it is |
+| --- | --- |
+| `/` | One-page portfolio: Hero, About + Toolkit, Selected Work, latest Writing, Experience + Education, Contact |
+| `/writings` | Writings index: Markdown posts from `writings/`, plus older articles published on LinkedIn |
+| `/writings/:slug` | A single post, rendered from `writings/<slug>.md` |
+| anything else | The site's own 404 page with links back to Home and Writings |
+
+Routing uses Dioxus Router with browser-history URLs. On GitHub Pages, `404.html` is a copy of
+`index.html` (the workflow creates it after building), so deep links like
+`/writings/hello` boot the app and render the right page, and any unknown path shows the 404
+page. Note that GitHub Pages serves those fallback responses with HTTP status 404; the page
+content itself is correct.
+
+## Writing posts
+
+Add a Markdown file to `writings/` — that's it. The build script (`build.rs`) scans the folder on
+every build, renders each file with `pulldown-cmark`, and compiles the posts into the app.
+
+- **File name → URL:** `writings/writing-async-code-in-python.md` becomes
+  `/writings/writing-async-code-in-python`. Use letters, numbers, and hyphens.
+- **Front matter:** every post starts with a `---` block:
+
+  ```md
+  ---
+  title: "Writing Asynchronous Code in Python"
+  date: 2024-12-23
+  summary: "One or two sentences shown in the writings list and at the top of the post."
+  ---
+
+  Your Markdown starts here...
+  ```
+
+  | Field | Required | Notes |
+  | --- | --- | --- |
+  | `title` | yes | Shown in the list, the post header, and the browser tab |
+  | `date` | yes | `YYYY-MM-DD`; posts are sorted newest first |
+  | `summary` | no | Short description for the list and post header |
+  | `slug` | no | Overrides the URL slug derived from the file name |
+  | `draft` | no | `true` hides the post from the build |
+
+- **Ignored files:** `writings/README.md` and any file starting with `_`.
+- **Supported Markdown:** headings, paragraphs, lists, task lists, blockquotes, links, images,
+  tables, footnotes, strikethrough, inline code, and fenced code blocks.
+- `writings/hello.md` is a starter post showing the format and Markdown styling. Edit it or
+  delete it once you add your own posts.
 
 ## Design notes
 
 - Editorial style: warm paper background, near-black ink, one rust accent, serif display type
   (Newsreader), sans body (Inter), and monospace metadata (JetBrains Mono).
 - Fonts are self-hosted in `public/fonts/`, so the site makes no third-party requests.
-- No CSS framework, no animation library, no router — a single page with anchor links.
-- Sections: Hero, About + Toolkit, Selected Work, Writing, Experience + Education, Contact.
+- No CSS framework, no animation library — a small Dioxus app with typed Rust data files.
 
 ## Requirements
 
@@ -33,75 +81,83 @@ Live URL (after first deploy): <https://ecedreamer.github.io/>
 ## Local development
 
 ```bash
-dx serve                      # dev server at http://localhost:8080
+dx serve                                  # dev server at http://localhost:8080/dipakniroulagh/
 dx build --release --platform web
-dx bundle --release --platform web   # optional: optimized bundle with wasm-opt, if installed
 ```
 
-The web build is written to `target/dx/dipak-niroula-portfolio/release/web/public/`. To preview
-that exact output locally without the dev server:
-
-```bash
-python3 -m http.server 8080 -d target/dx/dipak-niroula-portfolio/release/web/public
-```
+The site is configured for the project-page base path `/dipakniroulagh/`
+(`[web.app] base_path` in `Dioxus.toml`), so the release build in
+`target/dx/dipak-niroula-portfolio/release/web/public/` expects to be served under
+`https://<host>/dipakniroulagh/`. The GitHub Actions workflow handles that automatically. To
+preview the release output locally with the same prefix and 404 fallback GitHub Pages uses, serve
+the folder under `/dipakniroulagh/` with `404.html` as the not-found page (or push to a branch and
+let the workflow deploy it).
 
 ## Editing content
 
-All content lives in typed Rust data files. You do not need to touch layout or CSS to update the
-site.
-
 | File | What it holds |
 | --- | --- |
+| `writings/*.md` | Blog posts (see "Writing posts" above) |
 | `src/data/profile.rs` | Name, role, location, email, phone, social links, toolkit rows |
 | `src/data/projects.rs` | Selected work entries (title, year, kicker, description, stack, repo link) |
-| `src/data/writing.rs` | Article list (title, date, URL) |
+| `src/data/writing.rs` | Older articles published on LinkedIn (title, date, URL) |
 | `src/data/experience.rs` | Roles, bullets, tech stacks, education |
 
-Section copy (hero lead, About paragraphs, contact text) lives in the components under
-`src/components/`.
+`src/data/posts.rs` does not contain post data itself — it includes the generated `posts.rs` that
+`build.rs` writes during compilation. Section copy (hero lead, About paragraphs, contact text)
+lives in the components under `src/components/`.
 
 ## Project structure
 
 ```
 .github/workflows/deploy.yml   GitHub Pages deployment workflow
 Cargo.toml / Cargo.lock        Rust package and locked dependency versions
-Dioxus.toml                    Dioxus CLI configuration
+Dioxus.toml                    Dioxus CLI configuration (includes base_path = "dipakniroulagh")
+build.rs                       Scans writings/, parses front matter, renders Markdown
 index.html                     Custom HTML template (meta tags, Open Graph, favicon)
+writings/                      Markdown posts (one .md file per post)
 assets/styles.css              All styles + @font-face rules
 assets/profile.jpg             Portrait photo (hashed by the Dioxus asset pipeline)
 public/favicon.svg             Monogram favicon
-public/fonts/                  Self-hosted woff2 font files
+public/fonts/                  Self-hosted woff2 font files (referenced relatively from the CSS)
 public/robots.txt, sitemap.xml Crawler and sitemap files
-src/main.rs                    App entry point and page shell
-src/components/                Header, Hero, About, Work, Writing, Experience, Contact, SectionHead
+src/main.rs                    App entry point and the Route enum
+src/paths.rs                   Base-path helper and pending-section scroll state
+src/components/                Shell, Header, Footer, SectionLink, page sections, pages/, PostRow
 src/data/                      Typed content modules
 ```
 
 ## Deploying to GitHub Pages
 
-This repo includes `.github/workflows/deploy.yml`, which installs Rust + the Dioxus CLI, builds
-the site in release mode, and publishes the static output with the official GitHub Pages actions
-on every push to `main`.
+The repository is <https://github.com/ecedreamer/dipakniroulagh> and the site is served as a
+project page at <https://ecedreamer.github.io/dipakniroulagh/>.
 
-1. Create a **public** repository named `ecedreamer.github.io` on GitHub (do not add a README,
-   `.gitignore`, or license — keep it empty).
-2. Push this project to it:
+`.github/workflows/deploy.yml` installs Rust + the Dioxus CLI, builds the site in release mode,
+copies `index.html` to `404.html` for client-side routing, and publishes the static output with
+the official GitHub Pages actions on every push to `main`.
 
-   ```bash
-   git remote add origin git@github.com:ecedreamer/ecedreamer.github.io.git
-   git push -u origin main
-   ```
+One-time setup on GitHub (after the first push):
 
-3. On GitHub, open **Settings → Pages** and set **Build and deployment → Source** to
-   **GitHub Actions**.
-4. The **Deploy to GitHub Pages** workflow runs on the push (the first Rust + Dioxus build takes a
-   few minutes; later runs use the cargo cache). If it ran before Pages was enabled, open the
-   **Actions** tab and re-run the workflow.
-5. The site is live at <https://ecedreamer.github.io/>.
+1. Open **Settings → Pages** and set **Build and deployment → Source** to **GitHub Actions**.
+2. If the **Deploy to GitHub Pages** workflow ran before Pages was enabled, open the **Actions**
+   tab and re-run it (the first Rust + Dioxus build takes a few minutes; later runs use the cargo
+   cache).
+3. The site is live at <https://ecedreamer.github.io/dipakniroulagh/>.
 
-> Using a different repository name (for example `portfolio`)? Then the site is served from
-> `https://ecedreamer.github.io/portfolio/`. Set `base_path = "portfolio"` under `[web.app]` in
-> `Dioxus.toml` and prefix the `/fonts/...` URLs in `assets/styles.css` with `/portfolio`.
+### Moving to the domain root or a custom domain later
+
+The repo is currently configured for `/dipakniroulagh/`:
+
+- `Dioxus.toml` has `base_path = "dipakniroulagh"` (assets and router links are prefixed
+  automatically).
+- `index.html` uses `/dipakniroulagh/favicon.svg` and `https://ecedreamer.github.io/dipakniroulagh/`
+  for `canonical` / `og:url`.
+- `public/robots.txt` and `public/sitemap.xml` point at the same URLs.
+
+If you rename the repo to `ecedreamer.github.io` (so the site lives at the domain root) or serve
+it from a custom domain at the root, remove `base_path` from `Dioxus.toml`, change the favicon
+href to `/favicon.svg`, and update the canonical / sitemap URLs accordingly. The CSS font URLs
+(`../fonts/...`) and the router/section links work at any base path.
 
 ## Custom domain (`dipakniroula.com.np`)
 
@@ -111,5 +167,6 @@ on every push to `main`.
    record for `www` pointing to `ecedreamer.github.io`.
 3. On GitHub, go to **Settings → Pages → Custom domain**, enter `dipakniroula.com.np`, save, and
    enable **Enforce HTTPS** once the certificate is issued.
-4. Update the `canonical` and `og:url` URLs in `index.html`, and the URLs in `public/robots.txt`
-   and `public/sitemap.xml`, to `https://dipakniroula.com.np/`.
+4. Remove `base_path` from `Dioxus.toml`, change the favicon href in `index.html` to
+   `/favicon.svg`, and update the `canonical` and `og:url` URLs in `index.html` plus the URLs in
+   `public/robots.txt` and `public/sitemap.xml` to `https://dipakniroula.com.np/`.

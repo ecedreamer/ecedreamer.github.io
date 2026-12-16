@@ -6,7 +6,11 @@ description = "Personal portfolio of Dipak Niroula — software engineer."
 publish = false
 
 [dependencies]
-dioxus = { version = "0.7", features = ["web"] }
+dioxus = { version = "0.7", features = ["web", "router"] }
+web-sys = { version = "0.3", features = ["Window", "Location", "Document", "Element"] }
+
+[build-dependencies]
+pulldown-cmark = { version = "0.13", default-features = false, features = ["html"] }
 
 [profile.release]
 opt-level = "z"

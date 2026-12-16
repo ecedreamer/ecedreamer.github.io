@@ -1,8 +1,13 @@
 pub mod about;
 pub mod contact;
 pub mod experience;
+pub mod footer;
 pub mod header;
 pub mod hero;
+pub mod pages;
+pub mod post_row;
 pub mod section_head;
+pub mod section_link;
+pub mod shell;
 pub mod work;
 pub mod writing;

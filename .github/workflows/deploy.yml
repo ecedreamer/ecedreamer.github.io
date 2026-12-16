@@ -39,6 +39,14 @@ jobs:
       - name: Build web app
         run: dx build --release --platform web
 
+      # GitHub Pages serves 404.html for unknown paths. Making it a copy of
+      # index.html lets the Dioxus router handle deep links like /writings/hello
+      # and render the site's own 404 page for everything else.
+      - name: Add 404 fallback for client-side routes
+        run: |
+          OUT=target/dx/dipak-niroula-portfolio/release/web/public
+          cp "$OUT/index.html" "$OUT/404.html"
+
       - name: Configure Pages
         uses: actions/configure-pages@v5
 

@@ -1,0 +1,73 @@
+use dioxus::prelude::*;
+
+use crate::components::footer::SiteFooter;
+use crate::components::post_row::PostRow;
+use crate::components::section_head::Arrow;
+use crate::data::posts::POSTS;
+use crate::data::profile;
+use crate::data::writing::ARTICLES;
+
+#[component]
+pub fn Writings() -> Element {
+    use_effect(|| {
+        if let Some(window) = web_sys::window() {
+            window.scroll_to_with_x_and_y(0.0, 0.0);
+        }
+    });
+
+    rsx! {
+        document::Title { "Writings — {profile::NAME}" }
+
+        main { id: "content", class: "page",
+            div { class: "container",
+                header { class: "page-head",
+                    p { class: "eyebrow",
+                        span { class: "eyebrow-dot", "aria-hidden": "true" }
+                        "Writing"
+                    }
+                    h1 { class: "page-title",
+                        "Writings"
+                        span { class: "brand-dot", "aria-hidden": "true", "." }
+                    }
+                    p { class: "page-lead",
+                        "Notes on Python, software design, backend systems, and the ideas I’m learning by building. Newer posts are written here; older ones live on LinkedIn."
+                    }
+                }
+
+                if POSTS.is_empty() {
+                    p { class: "writings-empty", "No posts here yet — the first one is on its way." }
+                } else {
+                    ol { class: "post-list", role: "list",
+                        for post in POSTS {
+                            li { key: "{post.slug}", PostRow { post } }
+                        }
+                    }
+                }
+
+                section { class: "linkedin-block", "aria-labelledby": "linkedin-title",
+                    header { class: "subhead-row",
+                        h2 { class: "subhead", id: "linkedin-title", "Also published on LinkedIn" }
+                        span { class: "section-rule", "aria-hidden": "true" }
+                    }
+                    ol { class: "articles", role: "list",
+                        for article in ARTICLES {
+                            li { key: "{article.url}",
+                                a {
+                                    class: "article",
+                                    href: article.url,
+                                    target: "_blank",
+                                    rel: "noopener noreferrer",
+                                    time { class: "article-date", datetime: article.date_time, "{article.date}" }
+                                    span { class: "article-title", "{article.title}" }
+                                    Arrow {}
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        }
+
+        div { class: "closing", SiteFooter {} }
+    }
+}

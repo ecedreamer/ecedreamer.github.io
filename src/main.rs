@@ -12,11 +12,9 @@ use components::pages::writing_detail::WritingDetail;
 use components::pages::writings::Writings;
 use components::shell::Shell;
 
-const STYLES: Asset = asset!("/assets/styles.css");
-
 fn main() {
-    // Remember an initial hash (e.g. /dipakniroulagh/#work) before the router
-    // normalizes the URL, so the home page can scroll to that section on mount.
+    // Remember an initial hash (e.g. /#work) before the router normalizes the URL,
+    // so the home page can scroll to that section on mount.
     if let Some(hash) = web_sys::window()
         .and_then(|window| window.location().hash().ok())
         .and_then(|hash| hash.strip_prefix('#').map(str::to_owned))
@@ -45,7 +43,6 @@ pub enum Route {
 #[component]
 fn App() -> Element {
     rsx! {
-        document::Link { rel: "stylesheet", href: STYLES }
         Router::<Route> {}
     }
 }

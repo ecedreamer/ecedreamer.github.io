@@ -10,6 +10,24 @@
     />
     <meta name="author" content="Dipak Niroula" />
     <meta name="theme-color" content="#f4f1ea" />
+    <meta name="color-scheme" content="light" />
+
+    <!-- Paint the paper colour before anything else is parsed (no white flash). -->
+    <style>
+      html {
+        background-color: #f4f1ea;
+      }
+    </style>
+
+    <!-- Above-the-fold fonts start downloading immediately, in parallel with the CSS. -->
+    <link rel="preload" as="font" type="font/woff2" href="/fonts/newsreader-latin-opsz-normal.woff2" crossorigin />
+    <link rel="preload" as="font" type="font/woff2" href="/fonts/newsreader-latin-opsz-italic.woff2" crossorigin />
+    <link rel="preload" as="font" type="font/woff2" href="/fonts/inter-latin-wght-normal.woff2" crossorigin />
+    <link rel="preload" as="font" type="font/woff2" href="/fonts/jetbrains-mono-latin-wght-normal.woff2" crossorigin />
+
+    <!-- Render-blocking stylesheet: the page is fully styled before first paint and before the WASM app mounts. -->
+    <link rel="stylesheet" href="/styles.css" />
+
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="canonical" href="https://dipakniroula.com.np/" />
 
@@ -63,5 +81,18 @@
   </head>
   <body>
     <div id="main"></div>
+
+    <!-- Styled boot shell while the WebAssembly app loads; hidden as soon as #main has content. -->
+    <div id="boot" aria-hidden="true">
+      <div class="container header-inner">
+        <div class="brand">
+          <span class="brand-mark">DN</span>
+          <span class="brand-text">
+            <span class="brand-name">Dipak Niroula<span class="brand-dot">.</span></span>
+            <span class="brand-role">Software Engineer</span>
+          </span>
+        </div>
+      </div>
+    </div>
   </body>
 </html>

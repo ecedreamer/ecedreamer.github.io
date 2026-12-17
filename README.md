@@ -62,6 +62,11 @@ every build, renders each file with `pulldown-cmark`, and compiles the posts int
 - Sticky masthead header with a monogram lockup; on small screens the navigation collapses into
   an accessible slide-down menu (44px touch targets, closes on navigation, Escape, or backdrop click).
 - Fonts are self-hosted in `public/fonts/`, so the site makes no third-party requests.
+- No flash of unstyled content: `index.html` links `public/styles.css` as a render-blocking
+  stylesheet in `<head>`, preloads the four above-the-fold font files, paints the paper background
+  inline, and shows a small static masthead boot shell (`#boot`) that disappears as soon as the
+  Dioxus app mounts into `#main`. The CI workflow appends a short commit hash to the stylesheet
+  URL so CSS updates bypass the Pages cache.
 - No CSS framework, no animation library — a small Dioxus app with typed Rust data files.
 - Social sharing metadata (Open Graph / Twitter cards) with `public/og-image.png`, plus Person
   JSON-LD in `index.html`.
@@ -119,10 +124,10 @@ lives in the components under `src/components/`.
 Cargo.toml / Cargo.lock        Rust package and locked dependency versions
 Dioxus.toml                    Dioxus CLI configuration
 build.rs                       Scans writings/, parses front matter, renders Markdown
-index.html                     Custom HTML template (meta tags, Open Graph, favicon)
+index.html                     HTML shell: meta tags, font preloads, render-blocking CSS link, boot shell
 writings/                      Markdown posts (one .md file per post)
-assets/styles.css              All styles + @font-face rules
 assets/profile.jpg             Portrait photo (hashed by the Dioxus asset pipeline)
+public/styles.css              All styles + @font-face rules (linked statically from index.html)
 public/CNAME                   Custom domain (dipakniroula.com.np), copied to the build output
 public/favicon.svg             Monogram favicon
 public/fonts/                  Self-hosted woff2 font files (referenced relatively from the CSS)
@@ -155,7 +160,8 @@ One-time setup on GitHub (after the first push):
 If the repo is ever moved to a project repo (for example `portfolio`, served at
 `https://ecedreamer.github.io/portfolio/`), add `base_path = "portfolio"` under `[web.app]` in
 `Dioxus.toml`. Assets, router links, section links and the CSS font URLs adapt automatically;
-only the favicon href in `index.html` and the canonical/sitemap URLs need the same prefix.
+only the stylesheet href (`/styles.css`), the font preload hrefs and favicon href in `index.html`,
+plus the canonical/sitemap URLs, need the same prefix.
 
 ## Custom domain (`dipakniroula.com.np`)
 

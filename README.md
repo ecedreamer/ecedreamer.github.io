@@ -18,12 +18,13 @@ Live URL: <https://dipakniroula.com.np/> (also <https://ecedreamer.github.io/>, 
 | `/writings/:slug` | A single post, rendered from `writings/<slug>.md` |
 | anything else | The site's own 404 page with links back to Home and Writings |
 
-Routing uses Dioxus Router with browser-history URLs. On GitHub Pages, `404.html` is a copy of
-`index.html` (the workflow creates it after building), so deep links like
-`/writings/modern-software-design-development-with-ai-2026-2027` boot the app and render the right
-page, and any unknown path shows the 404
-page. Note that GitHub Pages serves those fallback responses with HTTP status 404; the page
-content itself is correct.
+Routing uses Dioxus Router with browser-history URLs. Every route is also written as a real
+static HTML file after building (`scripts/generate_routes.py` creates `experience/index.html`,
+`writings/index.html` and `writings/<slug>/index.html`), so GitHub Pages serves deep links with
+**HTTP 200** and each route has its own `<title>`, meta description, canonical URL, Open Graph /
+Twitter tags and JSON-LD (`ProfilePage` for experience, `CollectionPage` for writings,
+`BlogPosting` + `BreadcrumbList` for posts). The script also generates `sitemap.xml`, `robots.txt`
+and a `noindex` `404.html`, which is served for unknown paths and shows the site's own 404 page.
 
 ## Writing posts
 
@@ -209,13 +210,16 @@ dx build --release --platform web
 ```
 
 The web build is written to `target/dx/dipak-niroula-portfolio/release/web/public/`. To preview
-that production output with the same 404 fallback GitHub Pages uses:
+the exact production output (real static pages per route + custom 404 page):
 
 ```bash
 OUT=target/dx/dipak-niroula-portfolio/release/web/public
-cp "$OUT/index.html" "$OUT/404.html"
+python3 scripts/generate_routes.py "$OUT"
 python3 -m http.server 8080 -d "$OUT"
 ```
+
+`/experience`, `/writings` and `/writings/<slug>` then load as real static pages with HTTP 200,
+just like on GitHub Pages.
 
 ## Editing content
 
@@ -253,7 +257,8 @@ public/vendor/mermaid.min.js   Self-hosted Mermaid 13 (loaded only on articles w
 public/writings/<slug>/        Images used by posts (cover art, figures)
 public/favicon.svg             Monogram favicon
 public/fonts/                  Self-hosted woff2 font files (referenced relatively from the CSS)
-public/robots.txt, sitemap.xml Crawler and sitemap files
+public/robots.txt, sitemap.xml Crawler files (regenerated in the build output by the script below)
+scripts/generate_routes.py     Writes static HTML per route with SEO metadata + sitemap + 404.html
 src/main.rs                    App entry point and the Route enum
 src/paths.rs                   Base-path helper, instant-scroll helpers and pending-section scroll state
 src/components/                Shell, Header, Footer, SectionLink, CompanySection, ExperiencePreview,
@@ -268,8 +273,9 @@ The repository is <https://github.com/ecedreamer/ecedreamer.github.io> — a Git
 site* — so the site is served from the domain root at <https://ecedreamer.github.io/>.
 
 `.github/workflows/deploy.yml` installs Rust + the Dioxus CLI, builds the site in release mode,
-copies `index.html` to `404.html` for client-side routing, and publishes the static output with
-the official GitHub Pages actions on every push to `main`.
+cache-busts the stylesheet URL, runs `scripts/generate_routes.py` to write a real static HTML page
+(and SEO metadata) for every route plus `sitemap.xml` and `404.html`, and publishes the static
+output with the official GitHub Pages actions on every push to `main`.
 
 One-time setup on GitHub (after the first push):
 

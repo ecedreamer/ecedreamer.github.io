@@ -55,7 +55,7 @@ pub fn Header() -> Element {
                             "{profile::NAME}"
                             span { class: "brand-dot", "aria-hidden": "true", "." }
                         }
-                        span { class: "brand-role", "Software Engineer" }
+                        span { class: "brand-role", "Software Engineer & Architect" }
                     }
                 }
 

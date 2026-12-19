@@ -47,8 +47,8 @@ pub fn ExperiencePreview() -> Element {
                             if !highlight.focus.is_empty() {
                                 p { class: "xp-focus", "{highlight.focus.join(\" · \")}" }
                             }
-                            if !highlight.stack.is_empty() {
-                                p { class: "xp-stack", "{highlight.stack.join(\" · \")}" }
+                            if !highlight.tech.is_empty() {
+                                p { class: "xp-tech", "{highlight.tech.join(\" · \")}" }
                             }
                         }
                     }
@@ -86,7 +86,7 @@ pub fn ExperiencePreview() -> Element {
 
                 p { class: "section-more",
                     Link { class: "text-link", to: Route::Experience {},
-                        "Full experience — teams, products & stack " Arrow {}
+                        "Full experience — teams, products & tech " Arrow {}
                     }
                 }
             }

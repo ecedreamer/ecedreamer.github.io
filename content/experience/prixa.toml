@@ -23,8 +23,7 @@ focus = "Enterprise HRM and e-commerce systems with conversational interfaces."
     "Developed HRM and e-commerce features with Python, Django and Django REST Framework.",
     "Built REST APIs and integrated them with front-end workflows.",
   ]
-  stack = ["Python", "Django", "Django REST Framework"]
-  tools = ["Git"]
+  tech = ["Python", "Django", "Django REST Framework", "Git"]
 
   [[teams.products]]
   name = "Dialogflow conversational interfaces"
@@ -33,4 +32,4 @@ focus = "Enterprise HRM and e-commerce systems with conversational interfaces."
   contributions = [
     "Integrated Google Dialogflow conversational interfaces to improve user engagement.",
   ]
-  tools = ["Dialogflow"]
+  tech = ["Dialogflow"]

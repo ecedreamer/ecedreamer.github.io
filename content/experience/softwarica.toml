@@ -17,8 +17,7 @@ name = "Software Design module"
 start = "2024-03"
 end = "2024-09"
 focus = "Taught the Software Design module, connecting academic theory with the way software is designed and built in practice."
-stack = ["Python"]
-tools = ["Jupyter", "Git"]
+tech = ["Python", "Jupyter", "Git"]
 
   [[teams.products]]
   name = "Software Design course"

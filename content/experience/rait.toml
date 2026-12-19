@@ -13,7 +13,6 @@ name = "Hardware Education"
 start = "2015-04"
 end = "2016-07"
 focus = "Built lab training equipment and embedded systems for schools."
-tools = ["Microcontrollers", "Embedded systems", "IoT"]
 
   [[teams.products]]
   name = "Lab training kits & embedded systems"
@@ -23,4 +22,4 @@ tools = ["Microcontrollers", "Embedded systems", "IoT"]
     "Co-founded the startup and engineered hands-on lab training equipment.",
     "Programmed embedded systems and IoT prototypes for schools.",
   ]
-  stack = ["C", "C++"]
+  tech = ["C", "C++", "Microcontrollers", "Embedded systems", "IoT"]

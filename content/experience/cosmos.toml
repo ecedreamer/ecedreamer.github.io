@@ -5,8 +5,8 @@ about = "Engineering college affiliated with Pokhara University, offering underg
 
 [[positions]]
 title = "Part-time Lecturer"
-start = "2016-07"
-end = "2021-12"
+start = "Jul 2016"
+end = "Dec 2021"
 employment = "Part-time"
 
 [[teams]]
@@ -14,7 +14,7 @@ name = "Computer & Electronics Engineering"
 start = "2016"
 end = "2021"
 focus = "Taught computer and electronics engineering students, balancing theoretical foundations with hands-on lab work."
-stack = ["C", "Python"]
+tech = ["C", "Python"]
 
   [[teams.products]]
   name = "Computer & electronics lab courses"

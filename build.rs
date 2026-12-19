@@ -6,7 +6,7 @@
 //! 4. `content/toolkit.toml`      → skill categories + items used in roles   → `toolkit.rs`
 //!
 //! Everything is validated here: schema errors (typos, missing fields), bad dates,
-//! empty bullets, duplicate slugs and unknown stack/tool items are reported with
+//! empty bullets, duplicate slugs and unknown tech items are reported with
 //! the file and section that need fixing, and a broken build never reaches Pages.
 
 use std::collections::{BTreeSet, HashSet};
@@ -288,7 +288,7 @@ struct HighlightFile {
     #[serde(default)]
     focus: Vec<String>,
     #[serde(default)]
-    stack: Vec<String>,
+    tech: Vec<String>,
 }
 
 #[derive(Deserialize)]
@@ -311,9 +311,7 @@ struct TeamFile {
     end: String,
     focus: String,
     #[serde(default)]
-    stack: Vec<String>,
-    #[serde(default)]
-    tools: Vec<String>,
+    tech: Vec<String>,
     products: Vec<ProductFile>,
 }
 
@@ -326,9 +324,7 @@ struct ProductFile {
     intro: String,
     contributions: Vec<String>,
     #[serde(default)]
-    stack: Vec<String>,
-    #[serde(default)]
-    tools: Vec<String>,
+    tech: Vec<String>,
 }
 
 #[derive(Deserialize)]
@@ -349,7 +345,7 @@ struct EducationEntry {
 struct OutHighlight {
     scope: String,
     focus: Vec<String>,
-    stack: Vec<String>,
+    tech: Vec<String>,
 }
 
 struct OutPosition {
@@ -366,8 +362,7 @@ struct OutProduct {
     role: String,
     intro: String,
     contributions: Vec<String>,
-    stack: Vec<String>,
-    tools: Vec<String>,
+    tech: Vec<String>,
 }
 
 struct OutTeam {
@@ -375,8 +370,7 @@ struct OutTeam {
     period_display: String,
     duration: String,
     focus: String,
-    stack: Vec<String>,
-    tools: Vec<String>,
+    tech: Vec<String>,
     products: Vec<OutProduct>,
     start_key: i32,
     end_key: i32,
@@ -417,37 +411,89 @@ struct DatePoint {
 
 fn parse_date(raw: &str, path: &Path, field: &str, allow_present: bool) -> DatePoint {
     let text = raw.trim();
-    if text.eq_ignore_ascii_case("present") {
+    if text.eq_ignore_ascii_case("present") || text.eq_ignore_ascii_case("now") {
         if allow_present {
             return DatePoint { year: 0, month: None, present: true };
         }
         panic!("{}: `{field}` cannot be `present`", path.display());
     }
-    let parts: Vec<&str> = text.split('-').collect();
-    if parts.is_empty() || parts.len() > 2 || parts[0].len() != 4 {
-        panic!("{}: `{field}` must be YYYY or YYYY-MM, got `{raw}`", path.display());
-    }
-    let year: i32 = parts[0].parse().unwrap_or_else(|_| {
-        panic!("{}: `{field}` has an invalid year in `{raw}`", path.display())
-    });
-    if !(1970..=2100).contains(&year) {
-        panic!("{}: `{field}` year is out of range in `{raw}`", path.display());
-    }
-    let month = if parts.len() == 2 {
-        if parts[1].len() != 2 {
-            panic!("{}: `{field}` month must be two digits (YYYY-MM), got `{raw}`", path.display());
+
+    // Year only: "2024"
+    if text.len() == 4 && text.bytes().all(|b| b.is_ascii_digit()) {
+        let year: i32 = text.parse().unwrap_or_else(|_| {
+            panic!("{}: `{field}` has an invalid year in `{raw}`", path.display())
+        });
+        if !(1970..=2100).contains(&year) {
+            panic!("{}: `{field}` year is out of range in `{raw}`", path.display());
         }
-        let m: u32 = parts[1].parse().unwrap_or_else(|_| {
+        return DatePoint { year, month: None, present: false };
+    }
+
+    // Year and month: "2024-06" or "2024-6"
+    let dash_parts: Vec<&str> = text.split('-').collect();
+    if dash_parts.len() == 2
+        && dash_parts[0].len() == 4
+        && dash_parts[0].bytes().all(|b| b.is_ascii_digit())
+        && (1..=2).contains(&dash_parts[1].len())
+        && dash_parts[1].bytes().all(|b| b.is_ascii_digit())
+    {
+        let year: i32 = dash_parts[0].parse().unwrap_or_else(|_| {
+            panic!("{}: `{field}` has an invalid year in `{raw}`", path.display())
+        });
+        let month: u32 = dash_parts[1].parse().unwrap_or_else(|_| {
             panic!("{}: `{field}` has an invalid month in `{raw}`", path.display())
         });
-        if !(1..=12).contains(&m) {
-            panic!("{}: `{field}` has an invalid month in `{raw}`", path.display());
+        if !(1970..=2100).contains(&year) {
+            panic!("{}: `{field}` year is out of range in `{raw}`", path.display());
         }
-        Some(m)
-    } else {
-        None
-    };
-    DatePoint { year, month, present: false }
+        if !(1..=12).contains(&month) {
+            panic!("{}: `{field}` month must be between 01 and 12 in `{raw}`", path.display());
+        }
+        return DatePoint { year, month: Some(month), present: false };
+    }
+
+    // Month name and year: "Jun 2024", "June 2024", "Jun, 2024"
+    let cleaned = text.replace(',', " ");
+    let tokens: Vec<&str> = cleaned.split_whitespace().collect();
+    if tokens.len() == 2 && tokens[1].len() == 4 && tokens[1].bytes().all(|b| b.is_ascii_digit()) {
+        if let Some(month) = month_from_name(&tokens[0].to_ascii_lowercase()) {
+            let year: i32 = tokens[1].parse().unwrap_or_else(|_| {
+                panic!("{}: `{field}` has an invalid year in `{raw}`", path.display())
+            });
+            if !(1970..=2100).contains(&year) {
+                panic!("{}: `{field}` year is out of range in `{raw}`", path.display());
+            }
+            return DatePoint { year, month: Some(month), present: false };
+        }
+    }
+
+    panic!(
+        "{}: `{field}` must be a year (2024), year-month (2024-06), month + year (Jun 2024), or `present` — got `{raw}`",
+        path.display()
+    );
+}
+
+fn month_from_name(name: &str) -> Option<u32> {
+    let names: [(&str, &str, u32); 12] = [
+        ("jan", "january", 1),
+        ("feb", "february", 2),
+        ("mar", "march", 3),
+        ("apr", "april", 4),
+        ("may", "may", 5),
+        ("jun", "june", 6),
+        ("jul", "july", 7),
+        ("aug", "august", 8),
+        ("sep", "september", 9),
+        ("oct", "october", 10),
+        ("nov", "november", 11),
+        ("dec", "december", 12),
+    ];
+    for (short, full, number) in names {
+        if name == short || name == full || (number == 9 && name == "sept") {
+            return Some(number);
+        }
+    }
+    None
 }
 
 fn month_key(point: DatePoint) -> i32 {
@@ -633,9 +679,8 @@ fn load_company(path: &Path, slug: &str, now: (i32, u32), used: &mut BTreeSet<St
         let team_start = parse_date(&team.start, path, &format!("{field}.start"), false);
         let team_end = parse_date(&team.end, path, &format!("{field}.end"), true);
         validate_range(path, &field, team_start, team_end, now);
-        let team_stack = clean_list(path, &format!("{field}.stack"), &team.stack);
-        let team_tools = clean_list(path, &format!("{field}.tools"), &team.tools);
-        for item in team_stack.iter().chain(team_tools.iter()) {
+        let team_tech = clean_list(path, &format!("{field}.tech"), &team.tech);
+        for item in &team_tech {
             used.insert(item.clone());
         }
 
@@ -651,9 +696,8 @@ fn load_company(path: &Path, slug: &str, now: (i32, u32), used: &mut BTreeSet<St
                 panic!("{}: `{pfield}.contributions` needs at least one bullet", path.display());
             }
             let contributions = clean_list(path, &format!("{pfield}.contributions"), &product.contributions);
-            let stack = clean_list(path, &format!("{pfield}.stack"), &product.stack);
-            let tools = clean_list(path, &format!("{pfield}.tools"), &product.tools);
-            for item in stack.iter().chain(tools.iter()) {
+            let tech = clean_list(path, &format!("{pfield}.tech"), &product.tech);
+            for item in &tech {
                 used.insert(item.clone());
             }
             products.push(OutProduct {
@@ -661,8 +705,7 @@ fn load_company(path: &Path, slug: &str, now: (i32, u32), used: &mut BTreeSet<St
                 role: product.role.trim().to_string(),
                 intro,
                 contributions,
-                stack,
-                tools,
+                tech,
             });
         }
 
@@ -671,8 +714,7 @@ fn load_company(path: &Path, slug: &str, now: (i32, u32), used: &mut BTreeSet<St
             period_display: period_display(team_start, team_end),
             duration: duration_text(team_start, team_end, now),
             focus: team_focus,
-            stack: team_stack,
-            tools: team_tools,
+            tech: team_tech,
             products,
             start_key: month_key(team_start),
             end_key: end_key(team_end, now),
@@ -684,8 +726,8 @@ fn load_company(path: &Path, slug: &str, now: (i32, u32), used: &mut BTreeSet<St
         Some(h) => {
             let scope = require_text(path, "highlight.scope", &h.scope);
             let focus = clean_list(path, "highlight.focus", &h.focus);
-            let stack = clean_list(path, "highlight.stack", &h.stack);
-            Some(OutHighlight { scope, focus, stack })
+            let tech = clean_list(path, "highlight.tech", &h.tech);
+            Some(OutHighlight { scope, focus, tech })
         }
         None => None,
     };
@@ -791,7 +833,7 @@ fn generate_experience(manifest_dir: &Path, out_dir: &Path, now: (i32, u32)) -> 
         "#[derive(PartialEq)]\npub struct Highlight {\n\
          \x20   pub scope: &'static str,\n\
          \x20   pub focus: &'static [&'static str],\n\
-         \x20   pub stack: &'static [&'static str],\n\
+         \x20   pub tech: &'static [&'static str],\n\
          }\n\n\
          #[derive(PartialEq)]\npub struct Position {\n\
          \x20   pub title: &'static str,\n\
@@ -805,16 +847,14 @@ fn generate_experience(manifest_dir: &Path, out_dir: &Path, now: (i32, u32)) -> 
          \x20   pub role: &'static str,\n\
          \x20   pub intro: &'static str,\n\
          \x20   pub contributions: &'static [&'static str],\n\
-         \x20   pub stack: &'static [&'static str],\n\
-         \x20   pub tools: &'static [&'static str],\n\
+         \x20   pub tech: &'static [&'static str],\n\
          }\n\n\
          #[derive(PartialEq)]\npub struct Team {\n\
          \x20   pub name: &'static str,\n\
          \x20   pub period_display: &'static str,\n\
          \x20   pub duration: &'static str,\n\
          \x20   pub focus: &'static str,\n\
-         \x20   pub stack: &'static [&'static str],\n\
-         \x20   pub tools: &'static [&'static str],\n\
+         \x20   pub tech: &'static [&'static str],\n\
          \x20   pub products: &'static [Product],\n\
          }\n\n\
          #[derive(PartialEq)]\npub struct Company {\n\
@@ -863,10 +903,10 @@ fn generate_experience(manifest_dir: &Path, out_dir: &Path, now: (i32, u32)) -> 
         match &company.highlight {
             Some(h) => {
                 code.push_str(&format!(
-                    "        highlight: Some(Highlight {{ scope: {:?}, focus: {}, stack: {} }}),\n",
+                    "        highlight: Some(Highlight {{ scope: {:?}, focus: {}, tech: {} }}),\n",
                     h.scope,
                     str_slice(&h.focus),
-                    str_slice(&h.stack)
+                    str_slice(&h.tech)
                 ));
             }
             None => code.push_str("        highlight: None,\n"),
@@ -878,18 +918,16 @@ fn generate_experience(manifest_dir: &Path, out_dir: &Path, now: (i32, u32)) -> 
             code.push_str(&format!("                period_display: {:?},\n", team.period_display));
             code.push_str(&format!("                duration: {:?},\n", team.duration));
             code.push_str(&format!("                focus: {:?},\n", team.focus));
-            code.push_str(&format!("                stack: {},\n", str_slice(&team.stack)));
-            code.push_str(&format!("                tools: {},\n", str_slice(&team.tools)));
+            code.push_str(&format!("                tech: {},\n", str_slice(&team.tech)));
             code.push_str("                products: &[\n");
             for product in &team.products {
                 code.push_str(&format!(
-                    "                    Product {{ name: {:?}, role: {:?}, intro: {:?}, contributions: {}, stack: {}, tools: {} }},\n",
+                    "                    Product {{ name: {:?}, role: {:?}, intro: {:?}, contributions: {}, tech: {} }},\n",
                     product.name,
                     product.role,
                     product.intro,
                     str_slice(&product.contributions),
-                    str_slice(&product.stack),
-                    str_slice(&product.tools),
+                    str_slice(&product.tech),
                 ));
             }
             code.push_str("                ],\n");

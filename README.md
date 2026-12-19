@@ -12,7 +12,7 @@ Live URL: <https://dipakniroula.com.np/> (also <https://ecedreamer.github.io/>, 
 | Route | What it is |
 | --- | --- |
 | `/` | One-page portfolio: Hero, About + Toolkit, Selected Work, latest Writing, Experience highlight, Contact |
-| `/experience` | Full career detail: companies → teams → products, contributions, stack & tools, toolkit across roles, education |
+| `/experience` | Full career detail: companies → teams → products, contributions, Tech Stacks/Tools, toolkit across roles, education |
 | `/experience#<slug>` | Deep link that opens `/experience` scrolled to a company (e.g. `/experience#guardsix`) |
 | `/writings` | Writings index: Markdown posts from `writings/`, plus older articles published on LinkedIn |
 | `/writings/:slug` | A single post, rendered from `writings/<slug>.md` |
@@ -89,22 +89,21 @@ about = "One or two sentences about the company."
 [highlight]                      # optional — controls the home-page highlight
 scope = "One-line summary of your scope."
 focus = ["Core SIEM Engine"]     # optional
-stack = ["Rust", "Java"]         # optional
+tech = ["Rust", "Java"]          # optional — one combined Tech Stacks/Tools line
 
 [[positions]]                    # one block per title held (newest shown first)
 title = "Senior Software Engineer"
-start = "2022-01"                # YYYY-MM or YYYY
-end = "present"                  # "present" or YYYY-MM / YYYY
+start = "2022-01"                # "2022-01", "2022-1", "Jan 2022", "January 2022" or "2022"
+end = "present"                  # "present" / "now", or a date like "2024-09" or "2024"
 employment = "Full-time"         # optional
 location = "Kathmandu, Nepal"    # optional
 
 [[teams]]                        # one block per team (sorted newest first)
 name = "Behavioral Analytics"
-start = "2024"
+start = "2024-06"
 end = "present"
 focus = "What this team owned."
-stack = ["Java", "Rust", "Python"]        # optional team-wide baseline
-tools = ["Lucene Monitor", "ZeroMQ"]      # optional team-wide baseline
+tech = ["Java", "Rust", "Python", "Lucene Monitor", "ZeroMQ"]  # optional team-wide Tech Stacks/Tools
 
   [[teams.products]]             # at least one per team
   name = "Behavior Analytics System"
@@ -114,9 +113,17 @@ tools = ["Lucene Monitor", "ZeroMQ"]      # optional team-wide baseline
     "What you owned or built — start with a verb.",
     "A second contribution or outcome.",
   ]
-  stack = ["Java", "Rust", "Python"]      # optional
-  tools = ["Lucene Monitor", "ZeroMQ"]    # optional
+  tech = ["Java", "Rust", "Python", "Lucene Monitor", "ZeroMQ"]  # optional — shown as one Tech Stacks/Tools row
 ```
+
+Dates are accepted as `"YYYY-MM"` (`"2024-06"`, `"2024-6"`), `"Mon YYYY"` / `"Month YYYY"`
+(`"Jun 2024"`, `"June 2024"`), or a bare year (`"2024"`); `end = "present"` (or `"now"`) marks the
+current role. Month-precision dates get automatic durations like `2 yrs 7 mos`; bare years are
+shown as-is without a duration. Always keep dates in quotes — unquoted `2024-06` is invalid TOML.
+
+Each team or product has a **single** `tech` list (languages, frameworks, and tools together);
+it renders as one `TECH STACKS/TOOLS` row. Put `tech` at the team level when every product shares
+the same list, or on each product when they differ.
 
 What the build does with these files:
 
@@ -126,7 +133,7 @@ What the build does with these files:
   dates, end-before-start ranges, empty bullets, invalid file names and duplicate toolkit entries
   stop the build before anything reaches Pages. Example:
   `content/experience/zbad.toml: … unknown field 'contribution', expected one of …`
-- **Toolkit across roles:** every `stack`/`tools` item used in the experience files is collected
+- **Toolkit across roles:** every `tech` item used in the experience files is collected
   and grouped by `content/toolkit.toml`. Items missing from `toolkit.toml` produce a build warning
   and are listed under "Other" on `/experience`, so nothing silently disappears. The home page
   Toolkit shows every category and item in `toolkit.toml`.
@@ -136,7 +143,7 @@ What the build does with these files:
   `_template.toml`) are ignored.
 
 The starter `content/experience/*.toml` files currently contain placeholder team/product,
-contribution and stack details — replace them with the real content.
+contribution and tech details — replace them with the real content.
 
 ## Design notes
 
@@ -146,7 +153,8 @@ contribution and stack details — replace them with the real content.
   an accessible slide-down menu (44px touch targets, closes on navigation, Escape, or backdrop click).
 - `/experience` is company-wise and timeline-aware: a sticky company rail with scrollspy on
   desktop (≥ 1080px) and a sticky horizontal jump bar below that; each company expands into
-  teams, products (with role tag and intro), contribution bullets and Stack / Tools strips.
+  teams, products (with role tag and intro), contribution bullets and one combined
+  Tech Stacks/Tools line per product (or per team when it is shared).
 - The home page shows an Experience highlight: the current role featured, earlier companies as
   compact rows that jump straight to their section on `/experience`.
 - Fonts are self-hosted in `public/fonts/`, so the site makes no third-party requests.
@@ -196,7 +204,7 @@ python3 -m http.server 8080 -d "$OUT"
 | File | What it holds |
 | --- | --- |
 | `writings/*.md` | Blog posts (see "Writing posts" above) |
-| `content/experience/*.toml` | Companies → positions → teams → products, contributions, stack & tools |
+| `content/experience/*.toml` | Companies → positions → teams → products, contributions, Tech Stacks/Tools |
 | `content/education.toml` | Education entries |
 | `content/toolkit.toml` | Skill categories & items (home Toolkit + `/experience` "Toolkit across roles") |
 | `src/data/profile.rs` | Name, role, location, email, phone, social links |
@@ -217,7 +225,7 @@ Dioxus.toml                    Dioxus CLI configuration
 build.rs                       Compiles/validates writings/ (Markdown) and content/ (TOML)
 index.html                     HTML shell: meta tags, font preloads, render-blocking CSS link, boot shell
 writings/                      Markdown posts (one .md file per post)
-content/experience/*.toml      One file per company (positions, teams, products, contributions, stack, tools)
+content/experience/*.toml      One file per company (positions, teams, products, contributions, tech)
 content/education.toml         Education entries
 content/toolkit.toml           Skill categories & items, also drives the experience toolkit summary
 assets/profile.jpg             Portrait photo (hashed by the Dioxus asset pipeline)

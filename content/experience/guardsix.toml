@@ -1,7 +1,6 @@
 # ─────────────────────────────────────────────────────────────────────────────
 # Company profile: Guardsix (formerly Logpoint)
 # File name = URL slug → /experience#guardsix
-# Delete this comment block if you like — it is just a reference.
 # ─────────────────────────────────────────────────────────────────────────────
 
 name = "Guardsix (formerly Logpoint)"
@@ -16,13 +15,13 @@ about = "European cybersecurity company (formerly Logpoint) building a sovereign
 [highlight]
 scope = "Core SIEM engine and behavioral analytics — ingestion, search and analytics pipelines in Rust, Java, Python and C."
 focus = ["Core SIEM Engine", "Behavior Analytics System"]
-stack = ["Rust", "Java", "Python", "C", "Kafka", "ZeroMQ", "Lucene"]
+tech = ["Rust", "Java", "Python", "C", "Kafka", "ZeroMQ", "Lucene"]
 
 # One [[positions]] block per title held here. Newest is shown first automatically.
 [[positions]]
 title = "Senior Software Engineer"
-start = "2022-01" # YYYY-MM or YYYY
-end = "present" # "present" or YYYY-MM
+start = "2022-01" # year-month: "2022-01" (or "Jan 2022"); year only: "2022"
+end = "present" # "present" or a date like "2024-09" / "2024"
 employment = "Full-time"
 location = "Kathmandu, Nepal"
 
@@ -30,12 +29,11 @@ location = "Kathmandu, Nepal"
 
 [[teams]]
 name = "Behavioral Analytics"
-start = "2024"
+start = "2024-06"
 end = "present"
 focus = "Builds behavioural baselines for users, hosts and other entities, and raises alerts when activity drifts from normal."
-# Optional team-wide baseline, shown once under the team instead of repeating it per product:
-stack = ["Java", "Rust", "Python"]
-tools = ["Lucene Monitor", "ZeroMQ", "scikit-learn", "Docker", "Jenkins"]
+# Optional team-wide Tech Stacks/Tools list, shown once under the team instead of repeating it per product:
+tech = ["Java", "Rust", "Python", "Lucene Monitor", "ZeroMQ", "scikit-learn", "Docker", "Jenkins"]
 
   [[teams.products]]
   name = "Behavior Analytics System"
@@ -60,5 +58,4 @@ focus = "The SIEM data plane — collecting, parsing, enriching, indexing and qu
     "Developed and maintained ingestion and analytics components used across the pipeline.",
     "Worked on distributed processing, indexing and search performance.",
   ]
-  stack = ["Rust", "Java", "Python", "C", "Lucene", "PostgreSQL"]
-  tools = ["Kafka", "ZeroMQ", "ANTLR", "Docker", "Jenkins", "Git"]
+  tech = ["Rust", "Java", "Python", "C", "Lucene", "PostgreSQL", "Kafka", "ZeroMQ", "ANTLR", "Docker", "Jenkins", "Git"]

@@ -1903,7 +1903,7 @@ a:hover .arrow {
   color: var(--ink-soft);
 }
 
-.xp-stack {
+.xp-tech {
   margin-top: 4px;
   font-family: var(--font-mono);
   font-size: 0.69rem;
@@ -2454,8 +2454,8 @@ a:hover .arrow {
 
 .toolkit-strip > div {
   display: grid;
-  grid-template-columns: 74px minmax(0, 1fr);
-  gap: 12px;
+  grid-template-columns: 136px minmax(0, 1fr);
+  gap: 14px;
   align-items: baseline;
 }
 

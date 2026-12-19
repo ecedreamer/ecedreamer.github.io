@@ -4,7 +4,7 @@ use crate::components::section_head::Arrow;
 use crate::data::experience::{pretty_link, Company, Position, Product};
 
 /// One company on the `/experience` page: header, positions, then its teams,
-/// products, contributions, stacks and tools.
+/// products, contributions and one combined Tech Stacks/Tools list.
 #[component]
 pub fn CompanySection(index: usize, company: &'static Company) -> Element {
     let index_label = format!("{:02}", index + 1);
@@ -84,8 +84,8 @@ pub fn CompanySection(index: usize, company: &'static Company) -> Element {
                                 h3 { class: "team-name", "{team.name}" }
                                 p { class: "team-focus", "{team.focus}" }
 
-                                if !team.stack.is_empty() || !team.tools.is_empty() {
-                                    ToolkitStrip { stack: team.stack, tools: team.tools, prefix: "Team " }
+                                if !team.tech.is_empty() {
+                                    TechStrip { items: team.tech }
                                 }
 
                                 div { class: "team-products",
@@ -140,36 +140,21 @@ fn ProductBlock(product: &'static Product) -> Element {
                 }
             }
 
-            if !product.stack.is_empty() || !product.tools.is_empty() {
-                ToolkitStrip { stack: product.stack, tools: product.tools, prefix: "" }
+            if !product.tech.is_empty() {
+                TechStrip { items: product.tech }
             }
         }
     }
 }
 
-/// The Stack / Tools rows shown under a team (baseline) or a product.
+/// The single "Tech Stacks/Tools" row shown under a team (baseline) or a product.
 #[component]
-fn ToolkitStrip(
-    stack: &'static [&'static str],
-    tools: &'static [&'static str],
-    prefix: &'static str,
-) -> Element {
-    let stack_label = format!("{prefix}stack");
-    let tools_label = format!("{prefix}tools");
-
+fn TechStrip(items: &'static [&'static str]) -> Element {
     rsx! {
         dl { class: "toolkit-strip",
-            if !stack.is_empty() {
-                div {
-                    dt { "{stack_label}" }
-                    dd { "{stack.join(\" · \")}" }
-                }
-            }
-            if !tools.is_empty() {
-                div {
-                    dt { "{tools_label}" }
-                    dd { "{tools.join(\" · \")}" }
-                }
+            div {
+                dt { "Tech Stacks/Tools" }
+                dd { "{items.join(\" · \")}" }
             }
         }
     }

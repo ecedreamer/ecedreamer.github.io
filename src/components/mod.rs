@@ -5,6 +5,7 @@ pub mod experience_preview;
 pub mod footer;
 pub mod header;
 pub mod hero;
+pub mod mermaid_loader;
 pub mod pages;
 pub mod post_row;
 pub mod section_head;

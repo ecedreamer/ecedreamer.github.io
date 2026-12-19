@@ -54,8 +54,26 @@ every build, renders each file with `pulldown-cmark`, and compiles the posts int
 - **Ignored files:** `writings/README.md` and any file starting with `_`.
 - **Supported Markdown:** headings, paragraphs, lists, task lists, blockquotes, links, images,
   tables, footnotes, strikethrough, inline code, and fenced code blocks.
+- **Diagrams with Mermaid:** add a fenced block with the `mermaid` language and it renders as an
+  SVG diagram (flowcharts, sequence diagrams, timelines, etc.). Mermaid (v13, MIT) is self-hosted
+  at `public/vendor/mermaid.min.js` and is only loaded on articles that actually contain a
+  diagram. Diagrams use the site palette via CSS custom properties and stay in their natural size
+  inside a horizontally scrollable box on small screens. Example:
+
+  ````md
+  ```mermaid
+  flowchart LR
+      A[Spec] --> B[Build] --> C[Verify]
+  ```
+  ````
+
+- **Figures and images:** put images under `public/writings/<post-slug>/` and reference them with
+  standard Markdown, e.g. `![Cover illustration](/writings/ai-software-2026/cover.png)`.
+  For diagram captions, add a raw HTML paragraph right below the code block:
+  `<p class="figure-caption">Figure 1 — Caption text.</p>`.
 - `writings/hello.md` is a starter post showing the format and Markdown styling. Edit it or
-  delete it once you add your own posts.
+  delete it once you add your own posts. `writings/modern-software-design-development-with-ai-2026-2027.md`
+  is a full-length example with Mermaid diagrams, a cover image, tables and a task list.
 
 ## Experience, education & toolkit
 
@@ -231,6 +249,8 @@ content/toolkit.toml           Skill categories & items, also drives the experie
 assets/profile.jpg             Portrait photo (hashed by the Dioxus asset pipeline)
 public/styles.css              All styles + @font-face rules (linked statically from index.html)
 public/CNAME                   Custom domain (dipakniroula.com.np), copied to the build output
+public/vendor/mermaid.min.js   Self-hosted Mermaid 13 (loaded only on articles with diagrams)
+public/writings/<slug>/        Images used by posts (cover art, figures)
 public/favicon.svg             Monogram favicon
 public/fonts/                  Self-hosted woff2 font files (referenced relatively from the CSS)
 public/robots.txt, sitemap.xml Crawler and sitemap files

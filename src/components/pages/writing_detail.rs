@@ -1,6 +1,7 @@
 use dioxus::prelude::*;
 
 use crate::components::footer::SiteFooter;
+use crate::components::mermaid_loader::MermaidLoader;
 use crate::components::section_head::Arrow;
 use crate::data::posts::POSTS;
 use crate::data::profile;
@@ -39,6 +40,7 @@ pub fn WritingDetail(slug: String) -> Element {
                         }
 
                         div { class: "prose post-body", dangerous_inner_html: "{post.html}" }
+                        MermaidLoader { key: "{post.slug}", slug: post.slug }
                     }
 
                     div { class: "post-end",

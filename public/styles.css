@@ -2533,3 +2533,156 @@ a:hover .arrow {
     gap: 2px;
   }
 }
+
+/* --------------------------------------------------------------------------
+   Article diagrams (Mermaid) and figure captions
+   -------------------------------------------------------------------------- */
+
+.post-body div.mermaid {
+  /* Mermaid 13 exposes live theme values as --mermaid-* custom properties. */
+  --mermaid-fontFamily: 'Inter Variable', system-ui, -apple-system, sans-serif;
+  --mermaid-fontSize: 14px;
+  --mermaid-background: #f8f5ef;
+  --mermaid-mainBkg: #ece7dc;
+  --mermaid-primaryColor: #ece7dc;
+  --mermaid-primaryTextColor: #1b1a17;
+  --mermaid-primaryBorderColor: #8f8878;
+  --mermaid-secondaryColor: #f1ddd3;
+  --mermaid-tertiaryColor: #f4f1ea;
+  --mermaid-textColor: #1b1a17;
+  --mermaid-nodeBorder: #8f8878;
+  --mermaid-nodeTextColor: #1b1a17;
+  --mermaid-lineColor: #6b665c;
+  --mermaid-arrowheadColor: #6b665c;
+  --mermaid-defaultLinkColor: #6b665c;
+  --mermaid-clusterBkg: #f0ece2;
+  --mermaid-clusterBorder: #b3ac9b;
+  --mermaid-titleColor: #1b1a17;
+  --mermaid-edgeLabelBackground: #f8f5ef;
+  --mermaid-flowchartEdgeLabelBackground: #f8f5ef;
+  --mermaid-flowchartEdgeLabelColor: #35322c;
+  --mermaid-actorBkg: #ece7dc;
+  --mermaid-actorBorder: #8f8878;
+  --mermaid-actorTextColor: #1b1a17;
+  --mermaid-actorLineColor: #b3ac9b;
+  --mermaid-signalColor: #6b665c;
+  --mermaid-signalTextColor: #1b1a17;
+  --mermaid-labelBoxBkgColor: #ece7dc;
+  --mermaid-labelBoxBorderColor: #8f8878;
+  --mermaid-labelTextColor: #35322c;
+  --mermaid-loopTextColor: #35322c;
+  --mermaid-noteBkgColor: #f1ddd3;
+  --mermaid-noteTextColor: #1b1a17;
+  --mermaid-noteBorderColor: #c98f77;
+  --mermaid-activationBkgColor: #f1ddd3;
+  --mermaid-activationBorderColor: #a9431f;
+  --mermaid-dropShadow: none;
+  margin: 1.9em 0 0.75em;
+  padding: 20px 14px;
+  border: 1px solid var(--rule);
+  border-radius: 4px;
+  background-color: #f8f5ef;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  text-align: center;
+  opacity: 0;
+  transition: opacity 0.25s ease;
+}
+
+.post-body div.mermaid .cluster rect {
+  fill: #f0ece2 !important;
+  stroke: #b3ac9b !important;
+}
+
+.post-body div.mermaid .cluster-label,
+.post-body div.mermaid .cluster-label text,
+.post-body div.mermaid .cluster-label span,
+.post-body div.mermaid .cluster-label p {
+  fill: #35322c !important;
+  color: #35322c !important;
+  font-weight: 550 !important;
+}
+
+/* Mermaid's categorical palette for sequence diagrams -> site palette */
+.post-body div.mermaid svg rect.actor {
+  fill: #ece7dc !important;
+  stroke: #8f8878 !important;
+}
+
+.post-body div.mermaid svg .actor-line {
+  stroke: #b3ac9b !important;
+}
+
+.post-body div.mermaid svg text.actor,
+.post-body div.mermaid svg text.actor-box {
+  fill: #1b1a17 !important;
+}
+
+.post-body div.mermaid svg .loopLine,
+.post-body div.mermaid svg .loopText,
+.post-body div.mermaid svg .labelBox {
+  stroke: #b3ac9b !important;
+}
+
+.post-body div.mermaid svg .labelBox {
+  fill: #f0ece2 !important;
+}
+
+.post-body div.mermaid svg .labelText,
+.post-body div.mermaid svg .loopText,
+.post-body div.mermaid svg .loopText tspan {
+  fill: #35322c !important;
+}
+
+.post-body div.mermaid.is-rendered {
+  opacity: 1;
+}
+
+.post-body div.mermaid svg {
+  display: block;
+  margin: 0 auto;
+  height: auto;
+}
+
+.post-body div.mermaid.is-error {
+  opacity: 1;
+  padding: 16px;
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  line-height: 1.6;
+  color: var(--accent);
+  text-align: left;
+  white-space: pre;
+}
+
+.post-body .figure-caption {
+  max-width: none;
+  margin: 0 0 1.9em;
+  font-family: var(--font-mono);
+  font-size: 0.67rem;
+  font-weight: 450;
+  line-height: 1.65;
+  letter-spacing: 0.02em;
+  color: var(--muted);
+}
+
+.post-body li:has(> input[type='checkbox']) {
+  list-style: none;
+  margin-left: -1.15em;
+}
+
+/* On wide screens use the free space to the right of the 760px article column
+   so wide flowcharts and sequence diagrams fit without horizontal scrolling. */
+@media (min-width: 1100px) {
+  .post-body div.mermaid,
+  .post-body p.figure-caption {
+    width: calc(100% + 230px);
+  }
+}
+
+@media (max-width: 760px) {
+  .post-body div.mermaid {
+    padding: 14px 8px;
+    margin-inline: -4px;
+  }
+}

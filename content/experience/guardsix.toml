@@ -47,14 +47,14 @@ name = "Anomaly Detection Engine"
 start = "2026-01"
 end = "2026-10"
 focus = "Builds behavioral baselines for users, hosts and other entities, and flags anomalies when activity drifts from normal."
-tech = ["Java", "Rust", "Python", "Lucene Monitor", "ZeroMQ", "scikit-learn", "Docker", "Jenkins"]
+tech = ["Java", "Python", "Rust", "Lucene Monitor", "ZeroMQ", "scikit-learn", "Docker", "Jenkins", "Claude Code"]
 
   [[teams.products]]
   name = "Anomaly Detection Engine"
   role = "Technical lead"
   intro = "An analytics system that learns what normal looks like for each entity and flags deviations, including concept and pattern drift."
   contributions = [
-    "Led requirement analysis, architecture, proof of concept and delivery across product and detection stakeholders.",
+    "Led architecture, proof of concept and delivery across product and detection stakeholders.",
     "Designed the baseline and scoring pipeline; guided implementation, tuning and rollout.",
   ]
 

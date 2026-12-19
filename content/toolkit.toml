@@ -9,7 +9,7 @@
 
 [[categories]]
 name = "Languages"
-items = ["Python", "Rust", "Java", "JavaScript", "C", "C++", "SQL"]
+items = ["Python", "Rust", "Java", "Go", "JavaScript", "C", "C++", "SQL"]
 
 [[categories]]
 name = "Backend & UI"
@@ -54,6 +54,7 @@ items = [
   "Jupyter",
   "Dialogflow",
   "Gemini",
+  "Claude Code",
   "Qdrant",
   "RAG",
   "LLM agents",
@@ -66,6 +67,9 @@ items = [
   "Kubernetes",
   "Jenkins",
   "GitHub Actions",
+  "GitLab CI",
+  "OpenTelemetry",
+  "OpAMP",
   "AWS (EC2, S3, Lambda, SQS/SNS)",
   "NGINX",
   "Terraform",

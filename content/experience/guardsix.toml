@@ -4,40 +4,54 @@
 # ─────────────────────────────────────────────────────────────────────────────
 
 name = "Guardsix (formerly Logpoint)"
-short_name = "Guardsix" # shown in the company index / jump bar
-kind = "industry" # industry | teaching | founding
+short_name = "Guardsix"
+kind = "industry"
 website = "https://www.guardsix.com"
 location = "Kathmandu, Nepal"
 about = "European cybersecurity company (formerly Logpoint) building a sovereign security operations platform; its SIEM ingests, correlates and analyses security telemetry at scale."
 
-# Optional block — drives the home-page highlight.
-# Remove [highlight] to keep this company off the home preview.
+# Drives the home-page highlight.
 [highlight]
-scope = "Core SIEM engine and behavioral analytics — ingestion, search and analytics pipelines in Rust, Java, Python and C."
-focus = ["Core SIEM Engine", "Behavior Analytics System"]
-tech = ["Rust", "Java", "Python", "C", "Kafka", "ZeroMQ", "Lucene"]
+scope = "Log ingestion, analytics and alerting, anomaly detection, and the Agent Management Console — data pipelines in Java, Python, Rust, and Go."
+focus = ["Log Ingestion Pipeline", "Analytics & Alert Engine", "Anomaly Detection Engine", "Agent Management Console"]
+tech = ["Rust", "Java", "Python", "Go", "Kafka", "ZeroMQ", "Lucene", "OpenTelemetry", "Claude Code"]
 
-# One [[positions]] block per title held here. Newest is shown first automatically.
 [[positions]]
 title = "Senior Software Engineer"
-start = "2022-01" # year-month: "2022-01" (or "Jan 2022"); year only: "2022"
-end = "present" # "present" or a date like "2024-09" / "2024"
+start = "2022-01"
+end = "present"
 employment = "Full-time"
 location = "Kathmandu, Nepal"
 
 # ── Teams (newest first is sorted automatically) ─────────────────────────────
 
 [[teams]]
-name = "Behavioral Analytics"
-start = "2024-06"
+name = "Log Collection Agent"
+start = "2026-10"
 end = "present"
-focus = "Builds behavioural baselines for users, hosts and other entities, and raises alerts when activity drifts from normal."
-# Optional team-wide Tech Stacks/Tools list, shown once under the team instead of repeating it per product:
+focus = "Designs and builds the Agent Management Console, used to manage a fleet of log-collection agents in a distributed SIEM."
+# Team-wide Tech Stacks/Tools list, shown once under the team:
+tech = ["Go", "Python", "JavaScript", "React", "FastAPI", "OpenTelemetry", "OpAMP", "GitLab CI", "Claude Code"]
+
+  [[teams.products]]
+  name = "Agent Management Console"
+  role = "Architecture & development"
+  intro = "The Agent Management Console (AMC) manages a fleet of thousands of log-collection agents running on end devices. It gives agents what they need to collect logs and metrics and forward those signals securely to the SIEM for analysis and detection."
+  contributions = [
+    "Contributed to requirement analysis, architecture design, UX feedback, security reviews, and delivery planning as a core team member.",
+    "Developed core console features and integrations, built automation with tools like Claude Code, and reviewed merge requests.",
+  ]
+
+[[teams]]
+name = "Anomaly Detection Engine"
+start = "2026-01"
+end = "2026-10"
+focus = "Builds behavioral baselines for users, hosts and other entities, and flags anomalies when activity drifts from normal."
 tech = ["Java", "Rust", "Python", "Lucene Monitor", "ZeroMQ", "scikit-learn", "Docker", "Jenkins"]
 
   [[teams.products]]
-  name = "Behavior Analytics System"
-  role = "Technical lead" # optional
+  name = "Anomaly Detection Engine"
+  role = "Technical lead"
   intro = "An analytics system that learns what normal looks like for each entity and flags deviations, including concept and pattern drift."
   contributions = [
     "Led requirement analysis, architecture, proof of concept and delivery across product and detection stakeholders.",
@@ -45,9 +59,9 @@ tech = ["Java", "Rust", "Python", "Lucene Monitor", "ZeroMQ", "scikit-learn", "D
   ]
 
 [[teams]]
-name = "Core Engine"
-start = "2022"
-end = "2024"
+name = "SIEM Data Platform"
+start = "2022-01"
+end = "2026-01"
 focus = "The SIEM data plane — collecting, parsing, enriching, indexing and querying security telemetry."
 
   [[teams.products]]
@@ -58,4 +72,4 @@ focus = "The SIEM data plane — collecting, parsing, enriching, indexing and qu
     "Developed and maintained ingestion and analytics components used across the pipeline.",
     "Worked on distributed processing, indexing and search performance.",
   ]
-  tech = ["Rust", "Java", "Python", "C", "Lucene", "PostgreSQL", "Kafka", "ZeroMQ", "ANTLR", "Docker", "Jenkins", "Git"]
+  tech = ["Java", "Python", "Rust", "Lucene", "PostgreSQL", "Kafka", "ZeroMQ", "ANTLR", "Docker", "Jenkins", "Git"]

@@ -1,0 +1,30 @@
+name = "Softwarica College of IT and E-commerce"
+short_name = "Softwarica"
+kind = "teaching"
+website = "https://softwarica.edu.np"
+location = "Kathmandu, Nepal"
+about = "Private IT college in Kathmandu offering undergraduate computing programmes."
+
+[[positions]]
+title = "Software Design Lecturer"
+start = "2024-03"
+end = "2024-09"
+employment = "Part-time"
+location = "Kathmandu, Nepal"
+
+[[teams]]
+name = "Software Design module"
+start = "2024-03"
+end = "2024-09"
+focus = "Taught the Software Design module, connecting academic theory with the way software is designed and built in practice."
+stack = ["Python"]
+tools = ["Jupyter", "Git"]
+
+  [[teams.products]]
+  name = "Software Design course"
+  role = "Lecturer"
+  intro = "Undergraduate module covering software design, architecture and design patterns with practical exercises."
+  contributions = [
+    "Delivered lectures and labs on software design, design patterns and Python.",
+    "Connected theory to industry practice with worked examples from production systems.",
+  ]

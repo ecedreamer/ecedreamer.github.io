@@ -1,7 +1,8 @@
 use dioxus::prelude::*;
 
 use crate::components::section_head::SectionHead;
-use crate::data::profile::{self, TOOLKIT};
+use crate::data::profile;
+use crate::data::toolkit::TOOLKIT;
 
 const PORTRAIT: Asset = asset!("/assets/profile.jpg");
 
@@ -45,8 +46,8 @@ pub fn About() -> Element {
                     h3 { class: "toolkit-title", "Toolkit" }
                     dl { class: "toolkit-list",
                         for group in TOOLKIT {
-                            div { class: "toolkit-row", key: "{group.label}",
-                                dt { "{group.label}" }
+                            div { class: "toolkit-row", key: "{group.name}",
+                                dt { "{group.name}" }
                                 dd { "{group.items.join(\" · \")}" }
                             }
                         }

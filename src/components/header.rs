@@ -11,7 +11,9 @@ pub fn Header() -> Element {
     let is_open = open();
 
     let on_writings = matches!(route, Route::Writings {} | Route::WritingDetail { .. });
+    let on_experience = matches!(route, Route::Experience {});
     let writings_current = if on_writings { "page" } else { "false" };
+    let experience_current = if on_experience { "page" } else { "false" };
     let header_class = if is_open {
         "site-header is-open"
     } else {
@@ -86,7 +88,14 @@ pub fn Header() -> Element {
                                 span { class: "nav-label", "Writings" }
                             }
                         }
-                        li { SectionLink { section: "experience", label: "Experience", index: "03" } }
+                        li {
+                            Link {
+                                to: Route::Experience {},
+                                "aria-current": experience_current,
+                                span { class: "nav-index", "aria-hidden": "true", "03" }
+                                span { class: "nav-label", "Experience" }
+                            }
+                        }
                         li { SectionLink { section: "contact", label: "Contact", index: "04" } }
                     }
 

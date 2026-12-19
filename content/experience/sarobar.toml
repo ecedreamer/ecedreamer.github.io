@@ -1,0 +1,66 @@
+name = "Sarobar Technology Pvt. Ltd."
+short_name = "Sarobar"
+kind = "industry"
+website = "https://www.sarobartech.com"
+location = "Lalitpur, Nepal"
+about = "Software company building custom web platforms, e-commerce systems and distributed applications for clients."
+
+# Two titles held at the same time — both appear under the company header.
+[[positions]]
+title = "Co-Founder & Lead Software Engineer"
+start = "2016-12"
+end = "2022-01"
+employment = "Full-time"
+location = "Lalitpur, Nepal"
+
+[[positions]]
+title = "Web Development Trainer"
+start = "2016-12"
+end = "2021-12"
+employment = "Part-time"
+
+[[teams]]
+name = "Product Engineering"
+start = "2016-12"
+end = "2022-01"
+focus = "Client products from monoliths to microservices — e-commerce, logistics, HRM and LMS platforms."
+
+  [[teams.products]]
+  name = "E-commerce with integrated PoS & delivery management"
+  role = "Lead engineer"
+  intro = "Single- and multi-vendor e-commerce systems with admin, vendor, customer and delivery-partner panels, an integrated point-of-sale for multiple outlets and delivery management."
+  contributions = [
+    "Co-founded the company and led a small engineering team delivering custom software end to end.",
+    "Designed and built monolith and microservice systems — data model, APIs, admin and customer-facing apps.",
+    "Owned architecture, delivery planning and client communication across projects.",
+  ]
+  stack = ["Python", "Django", "FastAPI", "React", "Flutter"]
+  tools = ["RabbitMQ", "Celery", "Redis", "PostgreSQL", "Docker", "Git"]
+
+  [[teams.products]]
+  name = "HRM & LMS platforms"
+  role = "Lead engineer"
+  intro = "Custom HR management and learning management systems for client organisations."
+  contributions = [
+    "Built core modules for employee records, attendance, payroll and course delivery.",
+    "Integrated REST APIs, role-based access and reporting dashboards.",
+  ]
+  stack = ["Python", "Django", "React"]
+  tools = ["PostgreSQL", "Redis", "Docker", "Git"]
+
+[[teams]]
+name = "Developer Training & Mentorship"
+start = "2016-12"
+end = "2021-12"
+focus = "Trained and mentored developers in Python, Django and React — more than 1,000 enthusiasts in total."
+
+  [[teams.products]]
+  name = "Python & Django training programme"
+  role = "Trainer & mentor"
+  intro = "Hands-on web development programme covering Python, Django, Django REST Framework and React, run for individuals and partner institutions."
+  contributions = [
+    "Designed the curriculum and taught Python, Django and React to more than 1,000 learners.",
+    "Mentored interns and junior developers on real projects, code reviews and debugging.",
+  ]
+  stack = ["Python", "Django", "Django REST Framework", "React", "JavaScript"]
+  tools = ["Git"]

@@ -1,0 +1,51 @@
+# ─────────────────────────────────────────────────────────────────────────────
+# Company template — copy this file to <slug>.toml (e.g. acme.toml).
+# Files starting with "_" are ignored by the build.
+#
+# The file name becomes the anchor slug → /experience#acme
+# Keep this file as a reference; it is never rendered.
+# ─────────────────────────────────────────────────────────────────────────────
+
+name = "Company legal or display name"
+short_name = "Company" # shown in the sticky index / jump bar
+kind = "industry" # industry | teaching | founding
+website = "https://example.com" # optional
+location = "City, Country" # optional
+about = "One or two sentences about what the company does."
+
+# Optional — controls the home-page highlight. Remove this block to keep the
+# company off the home preview (it still appears on /experience).
+[highlight]
+scope = "One-line summary of your scope here, shown on the home page."
+focus = ["Main product or system"] # optional
+stack = ["Rust", "Java"] # optional
+
+# One block per title you held here.
+[[positions]]
+title = "Your job title"
+start = "2024-01" # YYYY-MM or YYYY
+end = "present" # "present" or YYYY-MM / YYYY
+employment = "Full-time" # optional
+location = "City, Country" # optional
+
+# One block per team. Teams are sorted newest first automatically.
+[[teams]]
+name = "Team or workstream name"
+start = "2024-01"
+end = "present"
+focus = "One sentence: what this team owned."
+# Optional team-wide baseline:
+# stack = ["Rust", "Java"]
+# tools = ["Docker", "Git"]
+
+  # One block per product / system / course delivered by the team.
+  [[teams.products]]
+  name = "Product or system name"
+  role = "Technical lead" # optional
+  intro = "One or two sentences introducing the product — what it is and who it is for."
+  contributions = [
+    "What you owned or built — start with a verb (Led, Designed, Built, Owned).",
+    "A second contribution or outcome.",
+  ]
+  stack = ["Rust", "Java"] # optional
+  tools = ["Docker", "Jenkins"] # optional

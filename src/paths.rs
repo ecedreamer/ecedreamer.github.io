@@ -48,3 +48,20 @@ pub fn set_pending_section(section: impl Into<String>) {
 pub fn take_pending_section() -> Option<String> {
     PENDING_SECTION.lock().ok().and_then(|mut pending| pending.take())
 }
+
+/// Scroll an element into view immediately, overriding the global
+/// `scroll-behavior: smooth` that same-page anchor links rely on.
+pub fn instant_scroll_to(element: &web_sys::Element) {
+    let options = web_sys::ScrollIntoViewOptions::new();
+    options.set_behavior(web_sys::ScrollBehavior::Instant);
+    element.scroll_into_view_with_scroll_into_view_options(&options);
+}
+
+/// Jump back to the top of the page immediately.
+pub fn instant_scroll_top(window: &web_sys::Window) {
+    let options = web_sys::ScrollToOptions::new();
+    options.set_behavior(web_sys::ScrollBehavior::Instant);
+    options.set_top(0.0);
+    options.set_left(0.0);
+    window.scroll_to_with_scroll_to_options(&options);
+}

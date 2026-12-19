@@ -2,12 +2,12 @@ use dioxus::prelude::*;
 
 use crate::components::about::About;
 use crate::components::contact::Contact;
-use crate::components::experience::Experience;
+use crate::components::experience_preview::ExperiencePreview;
 use crate::components::hero::Hero;
 use crate::components::work::Work;
 use crate::components::writing::WritingPreview;
 use crate::data::profile;
-use crate::paths::take_pending_section;
+use crate::paths::{instant_scroll_to, instant_scroll_top, take_pending_section};
 
 #[component]
 pub fn Home() -> Element {
@@ -35,8 +35,8 @@ pub fn Home() -> Element {
         });
 
         match element {
-            Some(element) => element.scroll_into_view(),
-            None => window.scroll_to_with_x_and_y(0.0, 0.0),
+            Some(element) => instant_scroll_to(&element),
+            None => instant_scroll_top(&window),
         }
     });
 
@@ -48,7 +48,7 @@ pub fn Home() -> Element {
             About {}
             Work {}
             WritingPreview {}
-            Experience {}
+            ExperiencePreview {}
         }
         Contact {}
     }

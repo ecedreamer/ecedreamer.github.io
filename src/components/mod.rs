@@ -1,6 +1,7 @@
 pub mod about;
+pub mod company_section;
 pub mod contact;
-pub mod experience;
+pub mod experience_preview;
 pub mod footer;
 pub mod header;
 pub mod hero;

@@ -1,0 +1,78 @@
+# Single source of truth for skills & tools.
+#
+# - Home page "Toolkit" shows every category below.
+# - /experience "Toolkit across roles" shows the items that are actually used
+#   in content/experience/*.toml, in this order.
+# - If a stack/tool item in a company file is missing here, the build prints a
+#   warning and lists it under "Other" on /experience — add it to a category
+#   below to place it properly.
+
+[[categories]]
+name = "Languages"
+items = ["Python", "Rust", "Java", "JavaScript", "C", "C++", "SQL"]
+
+[[categories]]
+name = "Backend & UI"
+items = [
+  "Django",
+  "Django REST Framework",
+  "FastAPI",
+  "Starlette",
+  "Flask",
+  "Axum",
+  "Actix",
+  "React",
+  "Flutter",
+  "Express.js",
+]
+
+[[categories]]
+name = "Data & messaging"
+items = [
+  "Kafka",
+  "ZeroMQ",
+  "RabbitMQ",
+  "Celery",
+  "Lucene",
+  "Lucene Monitor",
+  "Tantivy",
+  "Elasticsearch",
+  "ANTLR",
+]
+
+[[categories]]
+name = "Storage"
+items = ["PostgreSQL", "MySQL", "SQLite", "MongoDB", "Redis", "RocksDB"]
+
+[[categories]]
+name = "ML & AI"
+items = [
+  "PyTorch",
+  "scikit-learn",
+  "Pandas",
+  "Polars",
+  "Jupyter",
+  "Dialogflow",
+  "Gemini",
+  "Qdrant",
+  "RAG",
+  "LLM agents",
+]
+
+[[categories]]
+name = "Infrastructure & DevOps"
+items = [
+  "Docker",
+  "Kubernetes",
+  "Jenkins",
+  "GitHub Actions",
+  "AWS (EC2, S3, Lambda, SQS/SNS)",
+  "NGINX",
+  "Terraform",
+  "Git",
+  "Linux",
+]
+
+[[categories]]
+name = "Hardware & embedded"
+items = ["Microcontrollers", "Embedded systems", "IoT"]

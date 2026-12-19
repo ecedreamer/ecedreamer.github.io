@@ -1,0 +1,36 @@
+name = "Prixa Technology Pvt. Ltd."
+short_name = "Prixa"
+kind = "industry"
+about = "Software company building enterprise web applications for HRM and e-commerce."
+
+[[positions]]
+title = "Software Engineer"
+start = "2016-07"
+end = "2016-12"
+employment = "Full-time"
+
+[[teams]]
+name = "Enterprise Applications"
+start = "2016-07"
+end = "2016-12"
+focus = "Enterprise HRM and e-commerce systems with conversational interfaces."
+
+  [[teams.products]]
+  name = "HRM & e-commerce systems"
+  role = "Software Engineer"
+  intro = "Enterprise-grade HR management and online store applications."
+  contributions = [
+    "Developed HRM and e-commerce features with Python, Django and Django REST Framework.",
+    "Built REST APIs and integrated them with front-end workflows.",
+  ]
+  stack = ["Python", "Django", "Django REST Framework"]
+  tools = ["Git"]
+
+  [[teams.products]]
+  name = "Dialogflow conversational interfaces"
+  role = "Software Engineer"
+  intro = "AI-driven chat interfaces integrated into existing enterprise products."
+  contributions = [
+    "Integrated Google Dialogflow conversational interfaces to improve user engagement.",
+  ]
+  tools = ["Dialogflow"]

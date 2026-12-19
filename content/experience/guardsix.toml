@@ -1,0 +1,64 @@
+# ─────────────────────────────────────────────────────────────────────────────
+# Company profile: Guardsix (formerly Logpoint)
+# File name = URL slug → /experience#guardsix
+# Delete this comment block if you like — it is just a reference.
+# ─────────────────────────────────────────────────────────────────────────────
+
+name = "Guardsix (formerly Logpoint)"
+short_name = "Guardsix" # shown in the company index / jump bar
+kind = "industry" # industry | teaching | founding
+website = "https://www.guardsix.com"
+location = "Kathmandu, Nepal"
+about = "European cybersecurity company (formerly Logpoint) building a sovereign security operations platform; its SIEM ingests, correlates and analyses security telemetry at scale."
+
+# Optional block — drives the home-page highlight.
+# Remove [highlight] to keep this company off the home preview.
+[highlight]
+scope = "Core SIEM engine and behavioral analytics — ingestion, search and analytics pipelines in Rust, Java, Python and C."
+focus = ["Core SIEM Engine", "Behavior Analytics System"]
+stack = ["Rust", "Java", "Python", "C", "Kafka", "ZeroMQ", "Lucene"]
+
+# One [[positions]] block per title held here. Newest is shown first automatically.
+[[positions]]
+title = "Senior Software Engineer"
+start = "2022-01" # YYYY-MM or YYYY
+end = "present" # "present" or YYYY-MM
+employment = "Full-time"
+location = "Kathmandu, Nepal"
+
+# ── Teams (newest first is sorted automatically) ─────────────────────────────
+
+[[teams]]
+name = "Behavioral Analytics"
+start = "2024"
+end = "present"
+focus = "Builds behavioural baselines for users, hosts and other entities, and raises alerts when activity drifts from normal."
+# Optional team-wide baseline, shown once under the team instead of repeating it per product:
+stack = ["Java", "Rust", "Python"]
+tools = ["Lucene Monitor", "ZeroMQ", "scikit-learn", "Docker", "Jenkins"]
+
+  [[teams.products]]
+  name = "Behavior Analytics System"
+  role = "Technical lead" # optional
+  intro = "An analytics system that learns what normal looks like for each entity and flags deviations, including concept and pattern drift."
+  contributions = [
+    "Led requirement analysis, architecture, proof of concept and delivery across product and detection stakeholders.",
+    "Designed the baseline and scoring pipeline; guided implementation, tuning and rollout.",
+  ]
+
+[[teams]]
+name = "Core Engine"
+start = "2022"
+end = "2024"
+focus = "The SIEM data plane — collecting, parsing, enriching, indexing and querying security telemetry."
+
+  [[teams.products]]
+  name = "Core SIEM Engine"
+  role = "Core contributor"
+  intro = "The ingestion and analytics core that parses logs from many sources and makes them searchable and correlatable."
+  contributions = [
+    "Developed and maintained ingestion and analytics components used across the pipeline.",
+    "Worked on distributed processing, indexing and search performance.",
+  ]
+  stack = ["Rust", "Java", "Python", "C", "Lucene", "PostgreSQL"]
+  tools = ["Kafka", "ZeroMQ", "ANTLR", "Docker", "Jenkins", "Git"]

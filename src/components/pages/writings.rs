@@ -6,12 +6,13 @@ use crate::components::section_head::Arrow;
 use crate::data::posts::POSTS;
 use crate::data::profile;
 use crate::data::writing::ARTICLES;
+use crate::paths::instant_scroll_top;
 
 #[component]
 pub fn Writings() -> Element {
     use_effect(|| {
         if let Some(window) = web_sys::window() {
-            window.scroll_to_with_x_and_y(0.0, 0.0);
+            instant_scroll_top(&window);
         }
     });
 

@@ -1,0 +1,26 @@
+name = "RAIT Pvt. Ltd."
+short_name = "RAIT"
+kind = "founding"
+about = "Hardware-education startup focused on practical electronics and IoT learning in schools."
+
+[[positions]]
+title = "Co-founder & Electronics Engineer"
+start = "2015-04"
+end = "2016-07"
+
+[[teams]]
+name = "Hardware Education"
+start = "2015-04"
+end = "2016-07"
+focus = "Built lab training equipment and embedded systems for schools."
+tools = ["Microcontrollers", "Embedded systems", "IoT"]
+
+  [[teams.products]]
+  name = "Lab training kits & embedded systems"
+  role = "Co-founder"
+  intro = "Training kits and microcontroller-based prototypes designed for school science and electronics labs."
+  contributions = [
+    "Co-founded the startup and engineered hands-on lab training equipment.",
+    "Programmed embedded systems and IoT prototypes for schools.",
+  ]
+  stack = ["C", "C++"]

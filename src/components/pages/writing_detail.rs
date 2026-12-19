@@ -4,13 +4,14 @@ use crate::components::footer::SiteFooter;
 use crate::components::section_head::Arrow;
 use crate::data::posts::POSTS;
 use crate::data::profile;
+use crate::paths::instant_scroll_top;
 use crate::Route;
 
 #[component]
 pub fn WritingDetail(slug: String) -> Element {
     use_effect(|| {
         if let Some(window) = web_sys::window() {
-            window.scroll_to_with_x_and_y(0.0, 0.0);
+            instant_scroll_top(&window);
         }
     });
 

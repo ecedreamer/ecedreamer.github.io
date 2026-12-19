@@ -11,7 +11,9 @@ Live URL: <https://dipakniroula.com.np/> (also <https://ecedreamer.github.io/>, 
 
 | Route | What it is |
 | --- | --- |
-| `/` | One-page portfolio: Hero, About + Toolkit, Selected Work, latest Writing, Experience + Education, Contact |
+| `/` | One-page portfolio: Hero, About + Toolkit, Selected Work, latest Writing, Experience highlight, Contact |
+| `/experience` | Full career detail: companies → teams → products, contributions, stack & tools, toolkit across roles, education |
+| `/experience#<slug>` | Deep link that opens `/experience` scrolled to a company (e.g. `/experience#guardsix`) |
 | `/writings` | Writings index: Markdown posts from `writings/`, plus older articles published on LinkedIn |
 | `/writings/:slug` | A single post, rendered from `writings/<slug>.md` |
 | anything else | The site's own 404 page with links back to Home and Writings |
@@ -55,12 +57,98 @@ every build, renders each file with `pulldown-cmark`, and compiles the posts int
 - `writings/hello.md` is a starter post showing the format and Markdown styling. Edit it or
   delete it once you add your own posts.
 
+## Experience, education & toolkit
+
+All career content lives in TOML files under `content/` and is compiled into the app by `build.rs`
+— no Rust changes needed to add or edit a role.
+
+```
+content/
+  experience/
+    _template.toml      commented starter (ignored by the build)
+    guardsix.toml       one file per company; file name = URL anchor (#guardsix)
+    softwarica.toml
+    sarobar.toml
+    cosmos.toml
+    prixa.toml
+    rait.toml
+  education.toml        [[education]] entries
+  toolkit.toml          [[categories]] used for the home Toolkit and the /experience summary
+```
+
+**Company file shape** (copy `_template.toml` to `<company-slug>.toml`):
+
+```toml
+name = "Guardsix (formerly Logpoint)"
+short_name = "Guardsix"          # shown in the sticky index / jump bar
+kind = "industry"                # industry | teaching | founding
+website = "https://www.guardsix.com"   # optional
+location = "Kathmandu, Nepal"          # optional
+about = "One or two sentences about the company."
+
+[highlight]                      # optional — controls the home-page highlight
+scope = "One-line summary of your scope."
+focus = ["Core SIEM Engine"]     # optional
+stack = ["Rust", "Java"]         # optional
+
+[[positions]]                    # one block per title held (newest shown first)
+title = "Senior Software Engineer"
+start = "2022-01"                # YYYY-MM or YYYY
+end = "present"                  # "present" or YYYY-MM / YYYY
+employment = "Full-time"         # optional
+location = "Kathmandu, Nepal"    # optional
+
+[[teams]]                        # one block per team (sorted newest first)
+name = "Behavioral Analytics"
+start = "2024"
+end = "present"
+focus = "What this team owned."
+stack = ["Java", "Rust", "Python"]        # optional team-wide baseline
+tools = ["Lucene Monitor", "ZeroMQ"]      # optional team-wide baseline
+
+  [[teams.products]]             # at least one per team
+  name = "Behavior Analytics System"
+  role = "Technical lead"        # optional
+  intro = "One or two sentences introducing the product."
+  contributions = [
+    "What you owned or built — start with a verb.",
+    "A second contribution or outcome.",
+  ]
+  stack = ["Java", "Rust", "Python"]      # optional
+  tools = ["Lucene Monitor", "ZeroMQ"]    # optional
+```
+
+What the build does with these files:
+
+- **Derived values:** `Jan 2022 – Present`, durations like `4 yrs 11 mos`, short rail labels
+  (`2022 – Now`), URL anchors, and sort order (companies by end date, teams newest first).
+- **Validation with file + field errors:** unknown keys (typos), missing required fields, bad
+  dates, end-before-start ranges, empty bullets, invalid file names and duplicate toolkit entries
+  stop the build before anything reaches Pages. Example:
+  `content/experience/zbad.toml: … unknown field 'contribution', expected one of …`
+- **Toolkit across roles:** every `stack`/`tools` item used in the experience files is collected
+  and grouped by `content/toolkit.toml`. Items missing from `toolkit.toml` produce a build warning
+  and are listed under "Other" on `/experience`, so nothing silently disappears. The home page
+  Toolkit shows every category and item in `toolkit.toml`.
+- **Editing workflow:** edit the files in any editor and run `dx build --release --platform web`
+  to validate, or edit them directly on GitHub (pencil icon → Commit changes); the Actions
+  workflow rebuilds and deploys in a minute or two. Files starting with `_` (like
+  `_template.toml`) are ignored.
+
+The starter `content/experience/*.toml` files currently contain placeholder team/product,
+contribution and stack details — replace them with the real content.
+
 ## Design notes
 
 - Editorial style: warm paper background, near-black ink, one rust accent, serif display type
   (Newsreader), sans body (Inter), and monospace metadata (JetBrains Mono).
 - Sticky masthead header with a monogram lockup; on small screens the navigation collapses into
   an accessible slide-down menu (44px touch targets, closes on navigation, Escape, or backdrop click).
+- `/experience` is company-wise and timeline-aware: a sticky company rail with scrollspy on
+  desktop (≥ 1080px) and a sticky horizontal jump bar below that; each company expands into
+  teams, products (with role tag and intro), contribution bullets and Stack / Tools strips.
+- The home page shows an Experience highlight: the current role featured, earlier companies as
+  compact rows that jump straight to their section on `/experience`.
 - Fonts are self-hosted in `public/fonts/`, so the site makes no third-party requests.
 - No flash of unstyled content: `index.html` links `public/styles.css` as a render-blocking
   stylesheet in `<head>`, preloads the four above-the-fold font files, paints the paper background
@@ -108,14 +196,17 @@ python3 -m http.server 8080 -d "$OUT"
 | File | What it holds |
 | --- | --- |
 | `writings/*.md` | Blog posts (see "Writing posts" above) |
-| `src/data/profile.rs` | Name, role, location, email, phone, social links, toolkit rows |
+| `content/experience/*.toml` | Companies → positions → teams → products, contributions, stack & tools |
+| `content/education.toml` | Education entries |
+| `content/toolkit.toml` | Skill categories & items (home Toolkit + `/experience` "Toolkit across roles") |
+| `src/data/profile.rs` | Name, role, location, email, phone, social links |
 | `src/data/projects.rs` | Selected work entries (title, year, kicker, description, stack, repo link) |
 | `src/data/writing.rs` | Older articles published on LinkedIn (title, date, URL) |
-| `src/data/experience.rs` | Roles, bullets, tech stacks, education |
 
-`src/data/posts.rs` does not contain post data itself — it includes the generated `posts.rs` that
-`build.rs` writes during compilation. Section copy (hero lead, About paragraphs, contact text)
-lives in the components under `src/components/`.
+`src/data/posts.rs`, `src/data/experience.rs` and `src/data/toolkit.rs` do not hold data themselves
+— they include the files `build.rs` generates during compilation from `writings/` and `content/`.
+Section copy (hero lead, About paragraphs, contact text) lives in the components under
+`src/components/`.
 
 ## Project structure
 
@@ -123,9 +214,12 @@ lives in the components under `src/components/`.
 .github/workflows/deploy.yml   GitHub Pages deployment workflow
 Cargo.toml / Cargo.lock        Rust package and locked dependency versions
 Dioxus.toml                    Dioxus CLI configuration
-build.rs                       Scans writings/, parses front matter, renders Markdown
+build.rs                       Compiles/validates writings/ (Markdown) and content/ (TOML)
 index.html                     HTML shell: meta tags, font preloads, render-blocking CSS link, boot shell
 writings/                      Markdown posts (one .md file per post)
+content/experience/*.toml      One file per company (positions, teams, products, contributions, stack, tools)
+content/education.toml         Education entries
+content/toolkit.toml           Skill categories & items, also drives the experience toolkit summary
 assets/profile.jpg             Portrait photo (hashed by the Dioxus asset pipeline)
 public/styles.css              All styles + @font-face rules (linked statically from index.html)
 public/CNAME                   Custom domain (dipakniroula.com.np), copied to the build output
@@ -133,9 +227,11 @@ public/favicon.svg             Monogram favicon
 public/fonts/                  Self-hosted woff2 font files (referenced relatively from the CSS)
 public/robots.txt, sitemap.xml Crawler and sitemap files
 src/main.rs                    App entry point and the Route enum
-src/paths.rs                   Base-path helper and pending-section scroll state
-src/components/                Shell, Header, Footer, SectionLink, page sections, pages/, PostRow
-src/data/                      Typed content modules
+src/paths.rs                   Base-path helper, instant-scroll helpers and pending-section scroll state
+src/components/                Shell, Header, Footer, SectionLink, CompanySection, ExperiencePreview,
+                               page sections, pages/ (Home, Writings, WritingDetail, Experience, NotFound),
+                               PostRow, SectionHead
+src/data/                      Typed content modules + includes of the generated content
 ```
 
 ## Deploying to GitHub Pages

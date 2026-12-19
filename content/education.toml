@@ -1,0 +1,14 @@
+# Education entries — newest first is sorted automatically.
+# Dates can be YYYY or YYYY-MM.
+
+[[education]]
+degree = "B.E. Electronics & Communication Engineering"
+school = "Cosmos College of Management & Technology, Pokhara University"
+start = "2012"
+end = "2016"
+
+[[education]]
+degree = "M.Sc. Computer Science (postgraduate coursework)"
+school = "Nepal College of Information Technology, Pokhara University"
+start = "2018"
+end = "2020"

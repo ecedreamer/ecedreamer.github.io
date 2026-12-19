@@ -20,7 +20,8 @@ Live URL: <https://dipakniroula.com.np/> (also <https://ecedreamer.github.io/>, 
 
 Routing uses Dioxus Router with browser-history URLs. On GitHub Pages, `404.html` is a copy of
 `index.html` (the workflow creates it after building), so deep links like
-`/writings/hello` boot the app and render the right page, and any unknown path shows the 404
+`/writings/modern-software-design-development-with-ai-2026-2027` boot the app and render the right
+page, and any unknown path shows the 404
 page. Note that GitHub Pages serves those fallback responses with HTTP status 404; the page
 content itself is correct.
 
@@ -71,9 +72,8 @@ every build, renders each file with `pulldown-cmark`, and compiles the posts int
   standard Markdown, e.g. `![Cover illustration](/writings/ai-software-2026/cover.png)`.
   For diagram captions, add a raw HTML paragraph right below the code block:
   `<p class="figure-caption">Figure 1 — Caption text.</p>`.
-- `writings/hello.md` is a starter post showing the format and Markdown styling. Edit it or
-  delete it once you add your own posts. `writings/modern-software-design-development-with-ai-2026-2027.md`
-  is a full-length example with Mermaid diagrams, a cover image, tables and a task list.
+- `writings/modern-software-design-development-with-ai-2026-2027.md` is the current post — a
+  full-length example with Mermaid diagrams, a cover image, tables and a task list.
 
 ## Experience, education & toolkit
 

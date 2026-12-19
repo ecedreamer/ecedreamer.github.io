@@ -16,12 +16,23 @@ pub fn Contact() -> Element {
 
                     div { class: "contact-body",
                         p { class: "contact-lead",
-                            "I’m always happy to talk about backend architecture, data platforms, Rust, or practical AI engineering — and I’m open to hearing about interesting problems. Email is the best way to reach me."
+                            "I’m always happy to talk about backend architecture, data platforms, Rust, or practical AI engineering — and I’m open to hearing about interesting problems. Email is the best way to reach me — or send a message on LinkedIn."
                         }
 
                         a { class: "contact-email", href: "{email_href}",
                             "{profile::EMAIL}"
                             Arrow {}
+                        }
+
+                        p { class: "contact-alt",
+                            "Prefer LinkedIn? "
+                            a {
+                                class: "contact-alt-link",
+                                href: profile::LINKEDIN,
+                                target: "_blank",
+                                rel: "noopener noreferrer",
+                                "Send me a message " Arrow {}
+                            }
                         }
 
                         p { class: "contact-meta",

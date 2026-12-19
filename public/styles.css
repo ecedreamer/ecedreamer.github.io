@@ -1006,6 +1006,36 @@ a:hover .arrow {
   border-color: var(--accent-soft);
 }
 
+.contact-alt {
+  margin-top: 22px;
+  font-size: 0.93rem;
+  line-height: 1.6;
+  color: var(--on-ink-muted);
+}
+
+.contact-alt-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding-bottom: 2px;
+  border-bottom: 1px solid var(--on-ink-rule);
+  font-weight: 520;
+  color: var(--on-ink);
+  transition:
+    color 0.18s ease,
+    border-color 0.18s ease;
+}
+
+.contact-alt-link .arrow {
+  font-size: 0.8em;
+  color: var(--accent-soft);
+}
+
+.contact-alt-link:hover {
+  color: var(--accent-soft);
+  border-color: var(--accent-soft);
+}
+
 .contact-meta {
   display: flex;
   flex-wrap: wrap;

@@ -1,7 +1,7 @@
 name = "Cosmos College of Management and Technology"
 short_name = "Cosmos"
 kind = "teaching"
-about = "Engineering college affiliated with Pokhara University, offering undergraduate programmes in computer and electronics engineering."
+about = "Engineering college affiliated with Pokhara University, offering undergraduate programs in computer and electronics engineering."
 
 [[positions]]
 title = "Part-time Lecturer"
@@ -13,7 +13,7 @@ employment = "Part-time"
 name = "Computer & Electronics Engineering"
 start = "2016"
 end = "2021"
-focus = "Taught computer and electronics engineering students, balancing theoretical foundations with hands-on lab work."
+focus = "Taught computer and electronics engineering, balancing theoretical foundations with hands-on laboratory work."
 tech = ["C", "Python"]
 
   [[teams.products]]
@@ -22,5 +22,5 @@ tech = ["C", "Python"]
   intro = "Undergraduate lectures and laboratory sessions across computer and electronics subjects."
   contributions = [
     "Instructed engineering students in computer and electronics disciplines.",
-    "Prepared lab exercises and supervised practical work.",
+    "Prepared lab exercises and supervised practical sessions.",
   ]

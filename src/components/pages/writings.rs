@@ -31,7 +31,7 @@ pub fn Writings() -> Element {
                         span { class: "brand-dot", "aria-hidden": "true", "." }
                     }
                     p { class: "page-lead",
-                        "Notes on Python, software design, backend systems, and the ideas I’m learning by building. Newer posts are written here; older ones live on LinkedIn."
+                        "Longer notes on Python, software design, and backend systems — plus what I’m learning while building with AI. Newer posts are published here; older articles live on LinkedIn."
                     }
                 }
 

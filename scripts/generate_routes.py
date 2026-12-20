@@ -227,9 +227,9 @@ def main() -> None:
         template,
         title=f"Experience — {AUTHOR}",
         description=(
-            "Career history of Dipak Niroula: teams, products, contributions and tech stacks at "
-            "Guardsix (formerly Logpoint), Sarobar Technology, Softwarica College, Cosmos College, "
-            "Prixa Technology and RAIT."
+            "Career history of Dipak Niroula — software engineer and architect: teams, products, "
+            "contributions, and tech stacks at Guardsix (formerly Logpoint), Sarobar Technology, "
+            "Softwarica College, Cosmos College, Prixa Technology, and RAIT."
         ),
         canonical_path="/experience",
         json_ld=experience_json_ld,
@@ -243,7 +243,7 @@ def main() -> None:
         "@type": "CollectionPage",
         "name": f"Writings — {AUTHOR}",
         "url": f"{SITE}/writings",
-        "description": "Articles on Python, software design, backend systems and AI-assisted software engineering.",
+        "description": "Longer notes on Python, software design, backend systems, and engineering with AI.",
         "mainEntity": {
             "@type": "ItemList",
             "itemListElement": [
@@ -261,8 +261,8 @@ def main() -> None:
         template,
         title=f"Writings — {AUTHOR}",
         description=(
-            "Articles on Python, software design, backend systems and AI-assisted software "
-            "engineering by Dipak Niroula."
+            "Longer notes on Python, software design, backend systems, and engineering with AI "
+            "by Dipak Niroula."
         ),
         canonical_path="/writings",
         json_ld=writings_json_ld,

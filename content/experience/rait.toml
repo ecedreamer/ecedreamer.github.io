@@ -17,7 +17,7 @@ focus = "Built lab training equipment and embedded systems for schools."
   [[teams.products]]
   name = "Lab training kits & embedded systems"
   role = "Co-founder"
-  intro = "Training kits and microcontroller-based prototypes designed for school science and electronics labs."
+  intro = "Training kits and microcontroller-based prototypes for school science and electronics laboratories."
   contributions = [
     "Co-founded the startup and engineered hands-on lab training equipment.",
     "Programmed embedded systems and IoT prototypes for schools.",

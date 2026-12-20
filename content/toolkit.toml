@@ -38,6 +38,7 @@ items = [
   "Tantivy",
   "Elasticsearch",
   "ANTLR",
+  "RE2",
 ]
 
 [[categories]]

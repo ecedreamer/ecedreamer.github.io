@@ -18,7 +18,7 @@ pub fn WritingPreview() -> Element {
                 SectionHead { index: "03", title: "Writing", id: "writing-title" }
 
                 p { class: "section-intro",
-                    "Notes on Python, software design, and the ideas I’m learning by building."
+                    "Notes on Python, software design, distributed systems, and engineering with AI."
                 }
 
                 if latest.is_empty() {

@@ -22,7 +22,7 @@ pub fn Hero() -> Element {
 
                 div { class: "hero-body",
                     p { class: "hero-lead",
-                        "I build backend systems that make sense of large amounts of data — ingestion pipelines, search and analytics engines, and the distributed services around them. Currently a Senior Software Engineer at Guardsix (formerly Logpoint)."
+                        "I design and build data platforms at scale — ingestion pipelines, search and analytics engines, and the distributed services around them. Currently a Senior Software Engineer at Guardsix (formerly Logpoint), working on the core SIEM engine."
                     }
 
                     dl { class: "hero-facts",
@@ -34,7 +34,7 @@ pub fn Hero() -> Element {
                         }
                         div {
                             dt { class: "meta-label", "Experience" }
-                            dd { class: "meta-value", "13+ years · Python, Rust, Java" }
+                            dd { class: "meta-value", "13+ years · Python, Rust, Java, Go" }
                         }
                     }
                 }

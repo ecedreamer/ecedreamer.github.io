@@ -16,7 +16,7 @@ pub fn Contact() -> Element {
 
                     div { class: "contact-body",
                         p { class: "contact-lead",
-                            "I’m always happy to talk about backend architecture, data platforms, Rust, or practical AI engineering — and I’m open to hearing about interesting problems. Email is the best way to reach me — or send a message on LinkedIn."
+                            "I’m always open to conversations about backend architecture, data platforms, search infrastructure, Rust, or practical AI engineering — and to hearing about hard problems worth solving. Email is the best way to reach me, or send a message on LinkedIn."
                         }
 
                         a { class: "contact-email", href: "{email_href}",

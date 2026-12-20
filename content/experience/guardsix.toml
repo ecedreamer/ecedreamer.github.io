@@ -8,12 +8,12 @@ short_name = "Guardsix"
 kind = "industry"
 website = "https://www.guardsix.com"
 location = "Kathmandu, Nepal"
-about = "European cybersecurity company (formerly Logpoint) building a sovereign security operations platform; its SIEM ingests, correlates and analyses security telemetry at scale."
+about = "European cybersecurity company (formerly Logpoint) building a sovereign security operations platform; its SIEM ingests, correlates, and analyzes security telemetry at scale."
 
 # Drives the home-page highlight.
 [highlight]
-scope = "Log ingestion, analytics and alerting, anomaly detection, and the Agent Management Console — data pipelines in Java, Python, Rust, and Go."
-focus = ["Log Ingestion Pipeline", "Analytics & Alert Engine", "Anomaly Detection Engine", "Agent Management Console"]
+scope = "I work across the core SIEM platform — log ingestion, search and alerting, behavioral anomaly detection, and fleet-scale agent management — in Rust, Java, Python, and Go."
+focus = ["Data Ingestion Pipeline", "Search, Analytics & Alerting Engine", "Anomaly Detection Engine", "Agent Management Console"]
 tech = ["Rust", "Java", "Python", "Go", "Kafka", "ZeroMQ", "Lucene", "OpenTelemetry", "Claude Code"]
 
 [[positions]]
@@ -29,39 +29,40 @@ location = "Kathmandu, Nepal"
 name = "Log Collection Agent"
 start = "2026-10"
 end = "present"
-focus = "Designs and builds the Agent Management Console, used to manage a fleet of log-collection agents in a distributed SIEM."
-# Team-wide Tech Stacks/Tools list, shown once under the team:
+focus = "Owns fleet-scale log collection: the endpoint agents, the SIEM-side collector, and the Agent Management Console that manages them."
 tech = ["Go", "Python", "JavaScript", "React", "FastAPI", "OpenTelemetry", "OpAMP", "GitLab CI", "Claude Code"]
 
   [[teams.products]]
   name = "Agent Management Console"
   role = "Architecture & development"
-  intro = "The Agent Management Console (AMC) manages a fleet of thousands of log-collection agents running on end devices. It gives agents what they need to collect logs and metrics and forward those signals securely to the SIEM for analysis and detection."
+  intro = "The Agent Management Console (AMC) manages a fleet of thousands of log-collection agents running on end devices. It provides everything the agents need to collect logs, monitor their hosts, and forward those signals securely to the SIEM for analysis and detection."
   contributions = [
     "Contributed to requirement analysis, architecture design, UX feedback, security reviews, and delivery planning as a core team member.",
     "Developed core console features and integrations, built automation with tools like Claude Code, and reviewed merge requests.",
   ]
+
   [[teams.products]]
   name = "Log Collection Agent"
-  role = "Making it controllable through Agent Management Console"
-  intro = "Log Collection Agents are the program that are installed on the endpoints from where they collect logs and monitors file systems and then send those logs or signals to the Guardsix SIEM for the analysis & detection."
+  role = "Agent management & control"
+  intro = "The Log Collection Agent is the software installed on endpoints that collects logs, monitors file systems, and ships those logs and signals to the Guardsix SIEM for analysis and detection."
   contributions = [
-    "With the development of Agent Management Console, the Agents should be made controllable through it and most of the manual hassle before will be automated and hassle free through AMC",
-    "Collection policy synchronization to fleet of agents, target sync in distributed SIEM collectors setup, Authentication, Target certificate Sync & Rotate for seamless secured connection"
+    "Brought previously manual agent operations under the control of the Agent Management Console, making them automatable and repeatable across a fleet.",
+    "Implemented collection-policy synchronization across agent fleets, target synchronization in distributed SIEM collector deployments, authentication, and target certificate sync and rotation for secure connections.",
   ]
+
   [[teams.products]]
   name = "Agent Log Collector"
-  role = "Making it managable through Agent Management Console"
-  intro = "Agent Log Collector is one of the collector that resides in Guardsix SIEM, that authenticates & collects logs forwarded by fleet of Agents and downstreams them in the Log Ingestion Pipeline of Guardsix SIEM"
+  role = "AMC collector integration"
+  intro = "The Agent Log Collector runs inside the Guardsix SIEM, authenticates the fleet of agents, collects the logs they forward, and passes them into the Guardsix Log Ingestion Pipeline."
   contributions = [
-    "With the development of Agent Management Console, Agent identities sync for agent authentication, certificates manageable through AMC like generation, rotation etc. for agent-collector tls communication",
+    "Integrated the collector with the Agent Management Console: agent identity synchronization for authentication, plus certificate generation and rotation managed through AMC for agent–collector TLS communication.",
   ]
 
 [[teams]]
 name = "Anomaly Detection Engine"
 start = "2026-01"
 end = "2026-10"
-focus = "Builds behavioral baselines for users, hosts and other entities, and flags anomalies when activity drifts from normal."
+focus = "Builds behavioral baselines for users, hosts, and other entities, and flags anomalies when activity drifts from normal."
 tech = ["Java", "Python", "Rust", "Lucene Monitor", "ZeroMQ", "scikit-learn", "Docker", "Jenkins", "Claude Code"]
 
   [[teams.products]]
@@ -69,35 +70,35 @@ tech = ["Java", "Python", "Rust", "Lucene Monitor", "ZeroMQ", "scikit-learn", "D
   role = "Technical lead"
   intro = "An analytics system that learns what normal looks like for each entity and flags deviations, including concept and pattern drift."
   contributions = [
-    "Designed full end-to-end Architecture, done proof of concept and delivery across product and detection stakeholders.",
-    "Designed the baseline and scoring pipeline; guided implementation, tuning and rollout.",
-    "Made online machine learning like pipeline where a model can be trained, tested, tuned, made live that learns continuously with the incoming log data"
+    "Designed the end-to-end architecture, built the proof of concept, and led delivery across product and detection stakeholders.",
+    "Designed the baseline and scoring pipeline; guided implementation, tuning, and rollout.",
+    "Built an online machine-learning pipeline in which models are trained, tested, tuned, and promoted to production, then keep learning from incoming log data.",
   ]
 
 [[teams]]
 name = "SIEM Data Platform"
 start = "2022-01"
 end = "2026-01"
-focus = "The SIEM data plane — collecting, parsing, enriching, indexing and querying security telemetry."
+focus = "The SIEM data plane — collecting, parsing, enriching, indexing, and querying security telemetry."
 
   [[teams.products]]
   name = "Data Ingestion Pipeline"
   role = "Core contributor"
-  intro = "This product 4 layers namely Collection layer (different types of collectors & fetchers), Normalization Layer(different types of normalizers), Enrichment Layer, & Storage/Indexing Layer(Lucene). The Guardsix SIEM's ingestion pipeline also supports custom distributed data processing & air gap data collection"
+  intro = "A four-stage pipeline — collection (collectors and fetchers), normalization, enrichment, and storage and indexing in Lucene — that turns raw security telemetry into searchable data. It also supports custom distributed data processing and air-gapped data collection."
   contributions = [
-    "Maintenance & Enhancement of this layer for making data pipeline faster, more reliable, more powerful, & more efficient than ever",
-    "Fixed a lot of customer bugs related to functionality, performance, memory leak, network issues etc.",
-    "Done architectural revamp & feature development around it to support new features and integration"
+    "Maintained and enhanced the pipeline to improve throughput, reliability, and resource efficiency across ingestion stages.",
+    "Diagnosed and fixed customer-facing defects across functionality, performance, memory leaks, and networking.",
+    "Drove architectural changes and feature development to support new integrations and evolving product requirements.",
   ]
-  tech = ["Java", "Python", "Rust", "Lucene", "Kafka", "ZeroMQ", "Docker", "Jenkins", "Git", "Regex - Google RE2"]
+  tech = ["Java", "Python", "Rust", "Lucene", "Kafka", "ZeroMQ", "Docker", "Jenkins", "Git", "RE2"]
 
   [[teams.products]]
-  name = "Search, Analytics, Alert Engine"
+  name = "Search, Analytics & Alerting Engine"
   role = "Core contributor"
-  intro = "The analytics engine has search capabilities with different type of queries for investigation, visualization capabilities through configurable dashboard setup, and threat detection capabilities through a configurable alert engine. "
+  intro = "A unified engine for investigation, detection, and reporting: a search language for threat hunting, configurable dashboards for visualization, and a rule-driven alerting engine for threat detection."
   contributions = [
-    "Involved in the various types of bug fixing of analytics engine to make it reliable & powerful",
-    "Different types of enhancements on the search capabilities to make it faster, low resource comsuming",
-    "Done several POCs for adding different capabilities on Search Language"
+    "Fixed defects across the analytics engine to improve reliability and correctness.",
+    "Improved search performance and reduced resource consumption across query execution.",
+    "Built proofs of concept for new capabilities in the search language.",
   ]
   tech = ["Java", "Python", "Rust", "Lucene", "PostgreSQL", "Kafka", "ZeroMQ", "ANTLR", "Docker", "Jenkins", "Git"]

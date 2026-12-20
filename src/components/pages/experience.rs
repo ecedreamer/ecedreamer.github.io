@@ -181,7 +181,7 @@ pub fn Experience() -> Element {
                         span { class: "brand-dot", "aria-hidden": "true", "." }
                     }
                     p { class: "page-lead",
-                        "Thirteen years of building backend systems, leading teams and teaching — company by company, team by team."
+                        "Thirteen years of designing data platforms, leading engineering teams, and teaching — company by company, team by team."
                     }
                 }
 

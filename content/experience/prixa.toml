@@ -20,7 +20,7 @@ focus = "Enterprise HRM and e-commerce systems with conversational interfaces."
   role = "Software Engineer"
   intro = "Enterprise-grade HR management and online store applications."
   contributions = [
-    "Developed HRM and e-commerce features with Python, Django and Django REST Framework.",
+    "Developed HRM and e-commerce features with Python, Django, and Django REST Framework.",
     "Built REST APIs and integrated them with front-end workflows.",
   ]
   tech = ["Python", "Django", "Django REST Framework", "Git"]
@@ -28,8 +28,8 @@ focus = "Enterprise HRM and e-commerce systems with conversational interfaces."
   [[teams.products]]
   name = "Dialogflow conversational interfaces"
   role = "Software Engineer"
-  intro = "AI-driven chat interfaces integrated into existing enterprise products."
+  intro = "AI-driven conversational interfaces integrated into existing enterprise products."
   contributions = [
-    "Integrated Google Dialogflow conversational interfaces to improve user engagement.",
+    "Built Dialogflow-powered conversational interfaces to improve user engagement on enterprise platforms.",
   ]
   tech = ["Dialogflow"]

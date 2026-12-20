@@ -41,6 +41,21 @@ tech = ["Go", "Python", "JavaScript", "React", "FastAPI", "OpenTelemetry", "OpAM
     "Contributed to requirement analysis, architecture design, UX feedback, security reviews, and delivery planning as a core team member.",
     "Developed core console features and integrations, built automation with tools like Claude Code, and reviewed merge requests.",
   ]
+  [[teams.products]]
+  name = "Log Collection Agent"
+  role = "Making it controllable through Agent Management Console"
+  intro = "Log Collection Agents are the program that are installed on the endpoints from where they collect logs and monitors file systems and then send those logs or signals to the Guardsix SIEM for the analysis & detection."
+  contributions = [
+    "With the development of Agent Management Console, the Agents should be made controllable through it and most of the manual hassle before will be automated and hassle free through AMC",
+    "Collection policy synchronization to fleet of agents, target sync in distributed SIEM collectors setup, Authentication, Target certificate Sync & Rotate for seamless secured connection"
+  ]
+  [[teams.products]]
+  name = "Agent Log Collector"
+  role = "Making it managable through Agent Management Console"
+  intro = "Agent Log Collector is one of the collector that resides in Guardsix SIEM, that authenticates & collects logs forwarded by fleet of Agents and downstreams them in the Log Ingestion Pipeline of Guardsix SIEM"
+  contributions = [
+    "With the development of Agent Management Console, Agent identities sync for agent authentication, certificates manageable through AMC like generation, rotation etc. for agent-collector tls communication",
+  ]
 
 [[teams]]
 name = "Anomaly Detection Engine"
@@ -54,8 +69,9 @@ tech = ["Java", "Python", "Rust", "Lucene Monitor", "ZeroMQ", "scikit-learn", "D
   role = "Technical lead"
   intro = "An analytics system that learns what normal looks like for each entity and flags deviations, including concept and pattern drift."
   contributions = [
-    "Led architecture, proof of concept and delivery across product and detection stakeholders.",
+    "Designed full end-to-end Architecture, done proof of concept and delivery across product and detection stakeholders.",
     "Designed the baseline and scoring pipeline; guided implementation, tuning and rollout.",
+    "Made online machine learning like pipeline where a model can be trained, tested, tuned, made live that learns continuously with the incoming log data"
   ]
 
 [[teams]]
@@ -65,11 +81,23 @@ end = "2026-01"
 focus = "The SIEM data plane — collecting, parsing, enriching, indexing and querying security telemetry."
 
   [[teams.products]]
-  name = "Core SIEM Engine"
+  name = "Data Ingestion Pipeline"
   role = "Core contributor"
-  intro = "The ingestion and analytics core that parses logs from many sources and makes them searchable and correlatable."
+  intro = "This product 4 layers namely Collection layer (different types of collectors & fetchers), Normalization Layer(different types of normalizers), Enrichment Layer, & Storage/Indexing Layer(Lucene). The Guardsix SIEM's ingestion pipeline also supports custom distributed data processing & air gap data collection"
   contributions = [
-    "Developed and maintained ingestion and analytics components used across the pipeline.",
-    "Worked on distributed processing, indexing and search performance.",
+    "Maintenance & Enhancement of this layer for making data pipeline faster, more reliable, more powerful, & more efficient than ever",
+    "Fixed a lot of customer bugs related to functionality, performance, memory leak, network issues etc.",
+    "Done architectural revamp & feature development around it to support new features and integration"
+  ]
+  tech = ["Java", "Python", "Rust", "Lucene", "Kafka", "ZeroMQ", "Docker", "Jenkins", "Git", "Regex - Google RE2"]
+
+  [[teams.products]]
+  name = "Search, Analytics, Alert Engine"
+  role = "Core contributor"
+  intro = "The analytics engine has search capabilities with different type of queries for investigation, visualization capabilities through configurable dashboard setup, and threat detection capabilities through a configurable alert engine. "
+  contributions = [
+    "Involved in the various types of bug fixing of analytics engine to make it reliable & powerful",
+    "Different types of enhancements on the search capabilities to make it faster, low resource comsuming",
+    "Done several POCs for adding different capabilities on Search Language"
   ]
   tech = ["Java", "Python", "Rust", "Lucene", "PostgreSQL", "Kafka", "ZeroMQ", "ANTLR", "Docker", "Jenkins", "Git"]

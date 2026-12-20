@@ -265,6 +265,8 @@ src/components/                Shell, Header, Footer, SectionLink, CompanySectio
                                page sections, pages/ (Home, Writings, WritingDetail, Experience, NotFound),
                                PostRow, SectionHead
 src/data/                      Typed content modules + includes of the generated content
+.opencode/skills/              Agent skills: pr-workflow, edit-experience, publish-writing,
+                               verify-site, site-design-system, editorial-style (+ scripts/refs)
 ```
 
 ## Deploying to GitHub Pages

@@ -2431,7 +2431,10 @@ a:hover .arrow {
 }
 
 .product-role {
-  flex: none;
+  flex: 0 1 auto;
+  min-width: 0;
+  max-width: 100%;
+  overflow-wrap: break-word;
   font-family: var(--font-mono);
   font-size: 0.63rem;
   font-weight: 500;

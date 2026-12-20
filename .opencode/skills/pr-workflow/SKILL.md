@@ -38,6 +38,12 @@ Branch names: `content/<topic>` (articles, experience TOML), `feat/<topic>`, `fi
 
 - Run `dx build --release --platform web` at minimum; use the `verify-site` skill for anything
   affecting the rendered site, routes, content, CSS or JavaScript.
+- **Sync docs, skills and related files (every change):** load the `maintain-skills` skill and
+  apply its sync map. If the change touches schema, routes, deploy/PR workflow, Mermaid, design
+  tokens, verification scripts, CI or README, update those files in the same branch. Then run
+  `python3 scripts/check_skills.py` — it must print `OK`. (CI `Validate PR` also runs
+  `check_skills.py`, the build, `generate_routes.py` and HTTP status checks on the pull request;
+  the deploy workflow runs `check_skills.py` before building.)
 - Never commit `target/`, temp scripts, screenshots or test artefacts.
 - Commit message: imperative one-line summary, blank line, short bullet body.
 - Stage explicitly (`git add -A` is fine in this repo after checking `git status`).
@@ -63,6 +69,10 @@ body = """## Summary
 
 ## Testing
 - What was verified (commands + results)
+
+## Docs, skills & related files
+- Updated `.opencode/skills/...` (which) and/or README/templates/scripts, or "not affected — content-only change"
+- `python3 scripts/check_skills.py` passes
 """
 base = "https://github.com/ecedreamer/ecedreamer.github.io/compare/main...<branch>"
 print(base + "?expand=1&title=" + urllib.parse.quote(title) + "&body=" + urllib.parse.quote(body))
@@ -70,6 +80,10 @@ PY
 )
 open "$URL"
 ```
+
+PR bodies follow `.github/pull_request_template.md`: always include the **Docs, skills & related
+files** section from the `maintain-skills` skill (which skills/docs changed, or why nothing
+changed).
 
 In the final message include the PR link, the branch + commit hash, what was verified, and tell the
 user to click **Create pull request → merge**. Merging to `main` triggers the deploy.

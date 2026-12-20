@@ -1,0 +1,67 @@
+name: Validate PR
+
+on:
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Check docs, skills and scripts are in sync
+        run: python3 scripts/check_skills.py
+
+      - name: Set up Rust
+        uses: dtolnay/rust-toolchain@stable
+        with:
+          targets: wasm32-unknown-unknown
+
+      - name: Cache Rust build
+        uses: Swatinem/rust-cache@v2
+        with:
+          cache-on-failure: true
+
+      - name: Install Dioxus CLI
+        run: |
+          curl -sSL https://dioxus.dev/install.sh | bash
+          echo "$HOME/.dx/bin" >> "$GITHUB_PATH"
+
+      - name: Build web app
+        run: dx build --release --platform web
+
+      - name: Generate static routes and check HTTP statuses
+        run: |
+          set -euo pipefail
+          OUT=target/dx/dipak-niroula-portfolio/release/web/public
+          python3 scripts/generate_routes.py "$OUT"
+          python3 .opencode/skills/verify-site/scripts/static_server.py "$OUT" 8080 &
+          SERVER_PID=$!
+          trap 'kill "$SERVER_PID" 2>/dev/null || true' EXIT
+          sleep 1
+          check() {
+            code=$(curl -s -o /dev/null -m 10 -w '%{http_code}' "http://localhost:8080$1")
+            if [ "$code" != "$2" ]; then
+              echo "FAIL $1 -> $code (expected $2)"
+              exit 1
+            fi
+            echo "ok $code $1"
+          }
+          check / 200
+          check /experience 200
+          check /writings 200
+          check /does-not-exist 404
+          for file in "$OUT"/writings/*/index.html; do
+            [ -e "$file" ] || continue
+            slug=$(basename "$(dirname "$file")")
+            check "/writings/$slug" 200
+          done
+          curl -sf http://localhost:8080/sitemap.xml | grep -q "/experience"
+          curl -sf http://localhost:8080/sitemap.xml | grep -q "/writings"
+          echo "Static routes and sitemap OK"

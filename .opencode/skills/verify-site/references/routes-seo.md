@@ -8,11 +8,11 @@
   containing `index.html` (shell), hashed JS/WASM assets, CSS, fonts and copied `public/` files.
 - **Static route step**: `scripts/generate_routes.py <out-dir>` copies the built `index.html`
   into real files so GitHub Pages answers with HTTP 200 and crawlers see per-page metadata:
-  - `experience/index.html` — title `Experience — Dipak Niroula`, description, canonical
+  - `$OUT/experience/index.html` — title `Experience — Dipak Niroula`, description, canonical
     `/experience`, OG/Twitter tags, JSON-LD `ProfilePage`
-  - `writings/index.html` — title `Writings — Dipak Niroula`, description, canonical `/writings`,
-    JSON-LD `CollectionPage`
-  - `writings/<slug>/index.html` for each non-draft `writings/*.md` — title, summary as
+  - `$OUT/writings/index.html` — title `Writings — Dipak Niroula`, description, canonical
+    `/writings`, JSON-LD `CollectionPage`
+  - `$OUT/writings/<slug>/index.html` for each non-draft `writings/*.md` — title, summary as
     description, canonical, `og:type=article`, first body image as `og:image` (fallback
     `/og-image.png`), `article:published_time`, JSON-LD `BlogPosting` + `BreadcrumbList`
   - `404.html` — copy of the shell without canonical, with `<meta name="robots" content="noindex, follow">`
